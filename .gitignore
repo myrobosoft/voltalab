@@ -1,0 +1,7 @@
+dist/
+__pycache__/
+*.pyc
+node_modules/
+.check.js
+*.bundle
+.DS_Store

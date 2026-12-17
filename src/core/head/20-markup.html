@@ -1,0 +1,134 @@
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand" title="ولتالب">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="var(--ink)"/><path d="M5 17h5l3-8 5 14 3-6h6" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>ولتالب <small>شبیه‌ساز مدار + Arduino / ESP32</small></span>
+    </div>
+    <div class="grp keep" id="gRun">
+      <button class="btn run" id="bRun" title="Space">▶ اجرا</button><button class="btn" id="bPause" disabled>⏸ مکث</button><button class="btn stop" id="bStop" disabled>■ توقف</button>
+    </div>
+    <button class="btn only-mob" id="bMenu" aria-expanded="false" aria-controls="gFile">☰ منو</button>
+    <div class="grp keep" id="gEdit">
+      <button class="btn" id="bUndo" title="Ctrl+Z">↶</button><button class="btn" id="bRedo" title="Ctrl+Y">↷</button><button class="btn" id="tSel" aria-pressed="true" title="V">انتخاب</button><button class="btn" id="tWire" aria-pressed="false" title="W">سیم‌کشی</button><button class="btn" id="bRot" title="R">چرخش</button><button class="btn" id="bDup" title="Ctrl+D">تکثیر</button><button class="btn" id="bDel" title="Delete">حذف</button>
+    </div>
+    <div class="grp keep no-mob" id="gPanels">
+      <button class="btn no-mob" id="vPal" aria-pressed="true" title="پنل قطعات (P)" aria-label="پنل قطعات">▤</button>
+      <button class="btn no-mob" id="vIns" aria-pressed="true" title="پنل ویژگی‌ها (I)" aria-label="پنل ویژگی‌ها">▥</button>
+      <button class="btn no-mob" id="vDock" aria-pressed="true" title="پنل پایین: اسکوپ/کد/تحلیل (B)" aria-label="پنل پایین">▂</button>
+      <button class="btn no-mob" id="vFocus" aria-pressed="false" title="حالت تمرکز: فقط بوم (F)" aria-label="حالت تمرکز">⛶</button>
+    </div>
+    <div class="grp more" id="gFile">
+      <button class="btn" id="bNew">جدید</button><select class="btn" id="selEx" aria-label="مدارهای نمونه"></select><button class="btn" id="bIO">پروژه‌ها</button><button class="btn" id="bJSON" title="JSON، API و تست برای هوش مصنوعی">JSON / AI</button>
+    </div>
+    <div class="grp more" id="gSim">
+      <select class="btn" id="selSpeed" title="سرعت شبیه‌سازی نسبت به زمان واقعی" aria-label="سرعت">
+        <option value="0.01">۰٫۰۱×</option><option value="0.1">۰٫۱×</option><option value="1" selected>۱× (زمان واقعی)</option>
+        <option value="10">۱۰×</option><option value="100">۱۰۰×</option><option value="Infinity">حداکثر</option>
+      </select><select class="btn" id="selDt" title="گام زمانی" aria-label="گام زمانی">
+        <option value="auto" selected>گام: خودکار</option><option value="2e-6">2 µs</option><option value="10e-6">10 µs</option>
+        <option value="20e-6">20 µs</option><option value="50e-6">50 µs</option><option value="100e-6">100 µs</option>
+        <option value="500e-6">500 µs</option><option value="1e-3">1 ms</option>
+      </select><select class="btn" id="selInt" title="روش انتگرال‌گیری" aria-label="روش انتگرال‌گیری">
+        <option value="be" selected>Backward Euler</option><option value="trap">Trapezoidal</option>
+      </select><input class="btn" id="inTemp" value="27" title="دمای محیط (°C) — روی دیود، ترانزیستور و ضریب دمایی مقاومت اثر می‌گذارد" aria-label="دمای محیط (درجه سانتی‌گراد)" style="width:62px;direction:ltr;text-align:center">
+    </div>
+    <div class="grp more" id="gView">
+      <button class="btn" id="bHeat" aria-pressed="false" title="رنگ‌آمیزی سیم‌ها بر اساس ولتاژ">رنگ ولتاژ</button><button class="btn" id="bTheme" title="تم روشن/تیره">◐</button><button class="btn" id="bRoute" title="تبدیل پیوندهای پایه‌به‌پایه به سیم">مسیریابی خودکار</button><button class="btn" id="bLib">کتابخانه‌ها</button><button class="btn" id="bSnd" aria-pressed="false" title="پخش صدای بیزر">🔊</button><button class="btn" id="bHelp">راهنما</button>
+    </div>
+  </header>
+
+  <div id="main">
+    <aside id="palette" aria-label="قطعات"></aside>
+    <section id="center">
+      <div id="canvasWrap">
+        <canvas id="cv"></canvas>
+        <div id="zoomBox">
+          <button class="btn" id="zIn" aria-label="بزرگنمایی">+</button>
+          <button class="btn" id="zOut" aria-label="کوچک‌نمایی">−</button>
+          <button class="btn" id="zFit" aria-label="نمایش همه" title="نمایش همه">⤢</button>
+        </div>
+        <div id="hint"></div>
+        <div id="tip"></div>
+      </div>
+      <div id="split" role="separator" aria-label="تغییر اندازه پنل پایین"></div>
+      <div id="dock">
+        <div id="tabs" role="tablist">
+          <span id="tabsGrow" style="order:99;margin-inline-start:auto;display:flex;gap:4px"><button class="btn sm only-mob" id="dockClose" aria-label="بستن">✕</button><button class="btn sm no-mob" id="dockToggle" title="جمع/باز کردن پنل پایین (B)" aria-label="جمع‌کردن پنل پایین">▾</button></span>
+          <button class="tab" role="tab" data-p="scope" aria-selected="true">اسیلوسکوپ</button>
+          <button class="tab" role="tab" data-p="code" aria-selected="false">کد Arduino / ESP32</button>
+          <button class="tab" role="tab" data-p="serial" aria-selected="false">سریال مانیتور</button>
+          <button class="tab" role="tab" data-p="meas" aria-selected="false">اندازه‌گیری‌ها</button>
+          <button class="tab" role="tab" data-p="ana" aria-selected="false">تحلیل AC / DC</button>
+          <button class="tab" role="tab" data-p="net" aria-selected="false">شبکه</button>
+        </div>
+        <div class="pane on" id="p-scope">
+          <div id="scopeWrap">
+            <canvas id="scopeCv"></canvas>
+            <div id="scopeSide">
+              <div class="row"><label for="scT">زمان / تقسیم</label>
+                <select id="scT"></select></div>
+              <div class="row"><label for="scV">ولت / تقسیم</label>
+                <select id="scV"></select></div>
+              <div class="row"><button class="btn sm" id="scHold">نگه‌داشتن</button><button class="btn sm" id="scClr">پاک‌کردن</button></div>
+              <div class="row"><label for="scTrig">تریگر</label><select id="scTrig"><option value="off">خاموش</option><option value="rise">لبه‌ی بالا‌رو</option><option value="fall">لبه‌ی پایین‌رو</option></select></div>
+              <div class="row"><label for="scLvl">سطح تریگر</label><input type="text" id="scLvl" value="" placeholder="خودکار" style="width:90px;direction:ltr"></div>
+              <div class="row"><button class="btn sm" id="scFft" aria-pressed="false" title="طیف فرکانسی کانال اول">FFT</button><button class="btn sm" id="scCur" title="پاک‌کردن نشانگرها">نشانگرها ✕</button></div>
+              <div class="row"><button class="btn sm" id="scCsv" title="کپی داده‌ی پنجره‌ی فعلی به‌صورت CSV">CSV</button><button class="btn sm" id="scRef" title="ثبت/حذف منحنی مرجع (کانال اول)">مرجع</button></div>
+              <div class="muted" style="font-size:11px">روی نمودار کلیک کنید: نشانگر A و B (Δt ، f ، ΔV)</div>
+              <div id="scMeas"></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane col" id="p-code">
+          <div id="codeTop">
+            <select class="btn sm" id="codeMcu" aria-label="برد"></select>
+            <select class="btn sm" id="codeFile" aria-label="فایل کد"></select>
+            <button class="btn sm" id="codeFileAdd" title="فایل جدید (مثلاً motor.h یا util.cpp)">+ فایل</button><button class="btn sm" id="codeFileDel" title="حذف فایل انتخاب‌شده">حذف فایل</button><button class="btn sm" id="codeImport" title="وارد کردن فایل‌های .ino .c .cpp .h .py .js">وارد کردن…</button><button class="btn sm" id="codeCompat" title="بررسی اینکه کد روی برد و کامپایلر واقعی هم کار می‌کند">بررسی سازگاری</button><input type="file" id="codeFileInput" multiple accept=".ino,.c,.cpp,.h,.hpp,.py,.js,.txt" style="display:none">
+            <select class="btn sm" id="codeLang" aria-label="زبان برنامه"><option value="cpp">C++ (Arduino)</option><option value="py">MicroPython</option><option value="js">JavaScript</option></select>
+            <select class="btn sm" id="codeEx" aria-label="نمونه کد"></select>
+            <button class="btn sm" id="codeChk">بررسی کد</button>
+            <select class="btn sm" id="codeAdd" aria-label="افزودن برد"></select>
+            <span class="muted" style="font-size:11.5px">کتابخانه‌ها: Servo، LiquidCrystal(_I2C)، DHT، Adafruit_NeoPixel، Wire، EEPROM، WiFi (مجازی) — فهرست کامل: دکمه‌ی «کتابخانه‌ها»</span>
+          </div>
+          <div id="codeBox"><div id="gutter">1</div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="ویرایشگر کد"></textarea></div>
+          <div id="codeMsg"></div>
+        </div>
+        <div class="pane col" id="p-serial">
+          <pre id="serial"></pre>
+          <div id="serialIn">
+            <input type="text" id="serialTx" placeholder="ارسال به برد (Enter)…" aria-label="ورودی سریال">
+            <button class="btn sm" id="serialSend">ارسال</button>
+            <button class="btn sm" id="serialClr">پاک‌کردن</button>
+          </div>
+        </div>
+        <div class="pane" id="p-meas"><div id="measure"></div></div>
+        <div class="pane" id="p-ana"></div>
+        <div class="pane" id="p-net"></div>
+      </div>
+    </section>
+    <aside id="inspector" aria-label="ویژگی‌ها"></aside>
+  </div>
+
+  <footer id="status">
+    <span id="stState">متوقف</span>
+    <span class="chip" id="stTime">t = 0 s</span>
+    <span class="chip" id="stRate">—</span>
+    <span id="stInfo"></span>
+    <span id="stWarn"></span>
+    <span class="sep"></span>
+    <span id="stCoord" class="chip" style="direction:ltr">0, 0</span>
+  </footer>
+  <nav id="mnav" aria-label="پنل‌ها">
+    <button data-sheet="pal">⊞<span>قطعات</span></button>
+    <button data-sheet="insp">⚙<span>ویژگی‌ها</span></button>
+    <button data-sheet="dock">📈<span>نمودار و کد</span></button>
+  </nav>
+</div>
+<div id="selbar" role="toolbar" aria-label="عملیات روی قطعه‌ی انتخابی"><span id="sbName"></span><button class="btn sm" id="sbProps">ویژگی‌ها</button><button class="btn sm" id="sbRot">⟳</button><button class="btn sm" id="sbDup">⧉</button><button class="btn sm" id="sbDel">🗑</button></div>
+
+<div id="modal" role="dialog" aria-modal="true"><div id="modalBox"><header><span id="modalTitle"></span><button class="btn sm" id="modalClose">بستن</button></header><div id="modalBody"></div></div></div>
+<div id="toast" role="status"></div>
+
+<script>

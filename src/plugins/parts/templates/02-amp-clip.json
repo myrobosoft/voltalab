@@ -1,0 +1,92 @@
+{
+  "id": "amp-clip",
+  "name": "تقویت‌کننده‌ی رفتاری با برش",
+  "description": "منبع ولتاژ رفتاری: Vout = clamp(gain × Vin).",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "AMP_CLIP",
+    "label": "تقویت‌کننده با اشباع",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "IN",
+        "side": "L"
+      },
+      {
+        "n": "OUT",
+        "side": "R"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "gain",
+        "label": "گین",
+        "type": "num",
+        "default": "10",
+        "unit": "V/V"
+      },
+      {
+        "key": "vmax",
+        "label": "اشباع ±",
+        "type": "num",
+        "default": "5",
+        "unit": "V"
+      }
+    ],
+    "symbol": {
+      "kind": "triangle",
+      "title": "×{gain}"
+    },
+    "model": {
+      "sources": [
+        {
+          "type": "V",
+          "out": [
+            "OUT"
+          ],
+          "expr": "clamp(gain*V(IN), -vmax, vmax)"
+        }
+      ]
+    },
+    "tests": [
+      {
+        "name": "خطی",
+        "drive": {
+          "IN": 0.2
+        },
+        "loads": {
+          "OUT": "10k"
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 2,
+            "tol": 0.05
+          }
+        ]
+      },
+      {
+        "name": "اشباع",
+        "drive": {
+          "IN": 1
+        },
+        "loads": {
+          "OUT": "10k"
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 5,
+            "tol": 0.05
+          }
+        ]
+      }
+    ]
+  }
+}

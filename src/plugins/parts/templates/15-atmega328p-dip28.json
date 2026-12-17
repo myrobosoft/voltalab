@@ -1,0 +1,400 @@
+{
+  "id": "atmega328p-dip28",
+  "name": "ATmega328P (DIP-28) — MCU روی برد‌بُرد",
+  "description": "میکروکنترلر Uno به‌صورت تراشه‌ی DIP-28 با شماره‌ی پایه‌های دیتاشیت؛ کد Arduino همان‌طور اجرا می‌شود (pinMode(13) = PB5 = پایه‌ی ۱۹). بدون کریستال/ریست داخلی.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "ATMEGA328P_DIP28",
+    "label": "ATmega328P (DIP-28)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Microchip (Atmel)",
+      "partNumber": "ATmega328P-PU",
+      "datasheet": "DS40002061A (ATmega48A/PA/88A/PA/168A/PA/328/P) — Pin Configurations ، §29.1 Absolute Maximum Ratings ، §29.2 DC Characteristics",
+      "revision": "DS40002061A (PDF ارائه‌شده توسط کاربر)",
+      "package": "PDIP-28"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "DIP28",
+      "title": "ATmega328P",
+      "marking": [
+        "ATMEGA328P-PU",
+        "1930"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "PC6",
+        "type": "input",
+        "alt": [
+          "RESET"
+        ],
+        "gpio": false
+      },
+      {
+        "num": 2,
+        "n": "PD0",
+        "type": "bidir",
+        "alt": [
+          "RXD"
+        ],
+        "gpio": 0
+      },
+      {
+        "num": 3,
+        "n": "PD1",
+        "type": "bidir",
+        "alt": [
+          "TXD"
+        ],
+        "gpio": 1
+      },
+      {
+        "num": 4,
+        "n": "PD2",
+        "type": "bidir",
+        "alt": [
+          "INT0"
+        ],
+        "gpio": 2
+      },
+      {
+        "num": 5,
+        "n": "PD3",
+        "type": "bidir",
+        "alt": [
+          "INT1",
+          "OC2B"
+        ],
+        "gpio": 3
+      },
+      {
+        "num": 6,
+        "n": "PD4",
+        "type": "bidir",
+        "alt": [
+          "T0",
+          "XCK"
+        ],
+        "gpio": 4
+      },
+      {
+        "num": 7,
+        "n": "VCC",
+        "type": "power",
+        "kind": "pwr"
+      },
+      {
+        "num": 8,
+        "n": "GND",
+        "type": "power",
+        "kind": "gnd"
+      },
+      {
+        "num": 9,
+        "n": "PB6",
+        "type": "bidir",
+        "alt": [
+          "XTAL1"
+        ],
+        "gpio": false
+      },
+      {
+        "num": 10,
+        "n": "PB7",
+        "type": "bidir",
+        "alt": [
+          "XTAL2"
+        ],
+        "gpio": false
+      },
+      {
+        "num": 11,
+        "n": "PD5",
+        "type": "bidir",
+        "alt": [
+          "OC0B",
+          "T1"
+        ],
+        "gpio": 5
+      },
+      {
+        "num": 12,
+        "n": "PD6",
+        "type": "bidir",
+        "alt": [
+          "OC0A",
+          "AIN0"
+        ],
+        "gpio": 6
+      },
+      {
+        "num": 13,
+        "n": "PD7",
+        "type": "bidir",
+        "alt": [
+          "AIN1"
+        ],
+        "gpio": 7
+      },
+      {
+        "num": 14,
+        "n": "PB0",
+        "type": "bidir",
+        "alt": [
+          "ICP1"
+        ],
+        "gpio": 8
+      },
+      {
+        "num": 15,
+        "n": "PB1",
+        "type": "bidir",
+        "alt": [
+          "OC1A"
+        ],
+        "gpio": 9
+      },
+      {
+        "num": 16,
+        "n": "PB2",
+        "type": "bidir",
+        "alt": [
+          "SS",
+          "OC1B"
+        ],
+        "gpio": 10
+      },
+      {
+        "num": 17,
+        "n": "PB3",
+        "type": "bidir",
+        "alt": [
+          "MOSI",
+          "OC2A"
+        ],
+        "gpio": 11
+      },
+      {
+        "num": 18,
+        "n": "PB4",
+        "type": "bidir",
+        "alt": [
+          "MISO"
+        ],
+        "gpio": 12
+      },
+      {
+        "num": 19,
+        "n": "PB5",
+        "type": "bidir",
+        "alt": [
+          "SCK"
+        ],
+        "gpio": 13
+      },
+      {
+        "num": 20,
+        "n": "AVCC",
+        "type": "power",
+        "kind": "pwr"
+      },
+      {
+        "num": 21,
+        "n": "AREF",
+        "type": "analog",
+        "kind": "nc"
+      },
+      {
+        "num": 22,
+        "n": "GND2",
+        "type": "power",
+        "kind": "gnd"
+      },
+      {
+        "num": 23,
+        "n": "PC0",
+        "type": "bidir",
+        "alt": [
+          "ADC0"
+        ],
+        "gpio": 14
+      },
+      {
+        "num": 24,
+        "n": "PC1",
+        "type": "bidir",
+        "alt": [
+          "ADC1"
+        ],
+        "gpio": 15
+      },
+      {
+        "num": 25,
+        "n": "PC2",
+        "type": "bidir",
+        "alt": [
+          "ADC2"
+        ],
+        "gpio": 16
+      },
+      {
+        "num": 26,
+        "n": "PC3",
+        "type": "bidir",
+        "alt": [
+          "ADC3"
+        ],
+        "gpio": 17
+      },
+      {
+        "num": 27,
+        "n": "PC4",
+        "type": "bidir",
+        "alt": [
+          "ADC4",
+          "SDA"
+        ],
+        "gpio": 18
+      },
+      {
+        "num": 28,
+        "n": "PC5",
+        "type": "bidir",
+        "alt": [
+          "ADC5",
+          "SCL"
+        ],
+        "gpio": 19
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 1.8,
+        "max": 5.5,
+        "abs": 6,
+        "note": "VCC abs max 6.0 V"
+      }
+    ],
+    "model": {
+      "mcu": {
+        "family": "avr",
+        "vcc": 5,
+        "adcBits": 10,
+        "pwm": [
+          "PD3",
+          "PD5",
+          "PD6",
+          "PB1",
+          "PB2",
+          "PB3"
+        ],
+        "led": {
+          "pin": "PB5"
+        },
+        "i2c": {
+          "sda": "PC4",
+          "scl": "PC5"
+        },
+        "spi": {
+          "mosi": "PB3",
+          "miso": "PB4",
+          "sck": "PB5"
+        },
+        "console": {
+          "rx": "PD0",
+          "tx": "PD1"
+        },
+        "adcChannels": [
+          "PC0",
+          "PC1",
+          "PC2",
+          "PC3",
+          "PC4",
+          "PC5"
+        ],
+        "names": {
+          "D0": "PD0",
+          "D1": "PD1",
+          "D2": "PD2",
+          "D3": "PD3",
+          "D4": "PD4",
+          "D5": "PD5",
+          "D6": "PD6",
+          "D7": "PD7",
+          "D8": "PB0",
+          "D9": "PB1",
+          "D10": "PB2",
+          "D11": "PB3",
+          "D12": "PB4",
+          "D13": "PB5",
+          "A0": "PC0",
+          "A1": "PC1",
+          "A2": "PC2",
+          "A3": "PC3",
+          "A4": "PC4",
+          "A5": "PC5"
+        },
+        "avrRegs": true,
+        "langs": [
+          "cpp",
+          "js"
+        ],
+        "supply": {
+          "pin": "VCC",
+          "min": 1.8
+        },
+        "limits": {
+          "vmax": 5.5,
+          "vmin": -0.5,
+          "iRec": 0.02,
+          "iAbs": 0.04,
+          "iTotalAbs": 0.2,
+          "verified": true,
+          "src": "ATmega328P DS40002061A §29.1–29.2"
+        }
+      }
+    },
+    "doc": {
+      "summary": "Uno بدون برد: اتصالات حداقلی = VCC(7,20) ، GND(8,22) ، RESET(1) به VCC ، کریستال ۱۶MHz روی ۹ و ۱۰",
+      "pinout": {
+        "PC6": "ریست (فعال‌پایین)",
+        "AREF": "مرجع ADC"
+      }
+    },
+    "tests": [
+      {
+        "name": "کد اجرا می‌شود",
+        "drive": {
+          "VCC": 5,
+          "AVCC": 5
+        },
+        "props": {
+          "code": "void setup(){ pinMode(13, OUTPUT); Serial.begin(9600); Serial.println(\"328P\"); } void loop(){ digitalWrite(13, HIGH); delay(100); digitalWrite(13, LOW); delay(100); }"
+        },
+        "time": 0.5,
+        "checks": [
+          {
+            "t": 0.05,
+            "pin": "PB5",
+            "approx": 5,
+            "tol": 0.3
+          },
+          {
+            "t": 0.15,
+            "pin": "PB5",
+            "approx": 0,
+            "tol": 0.3
+          },
+          {
+            "serial": "328P"
+          }
+        ]
+      }
+    ]
+  }
+}

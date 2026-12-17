@@ -1,0 +1,70 @@
+{
+  "id": "1n4148-axial",
+  "name": "1N4148 (DO-35) — دیود سیگنال",
+  "description": "دیود سیگنال؛ مدل شاکلی-SPICE: IS=2.52n ، N=1.752. نوار مشکی سمت کاتد.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "D1N4148",
+    "label": "1N4148 دیود",
+    "prefix": "D",
+    "source": {
+      "manufacturer": "onsemi / Vishay",
+      "partNumber": "1N4148",
+      "datasheet": "1N4148/D",
+      "revision": "Rev. 4",
+      "package": "DO-35 (axial)"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "AXIAL",
+      "title": "1N4148",
+      "marking": [
+        "1N4148"
+      ],
+      "bodyColor": "#e0b25f"
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "A",
+        "type": "passive",
+        "desc": "آند"
+      },
+      {
+        "num": 2,
+        "n": "K",
+        "type": "passive",
+        "desc": "کاتد (نوار)"
+      }
+    ],
+    "ratings": [
+      {
+        "between": [
+          "K",
+          "A"
+        ],
+        "abs": 100,
+        "note": "VRRM = 100 V (ولتاژ معکوس)"
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "D1",
+            "type": "D",
+            "props": {
+              "is": "2.52n",
+              "n": "1.752"
+            },
+            "pins": {
+              "A": "A",
+              "K": "K"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

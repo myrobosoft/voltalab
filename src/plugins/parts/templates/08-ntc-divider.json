@@ -1,0 +1,104 @@
+{
+  "id": "ntc-divider",
+  "name": "ترمیستور جدول‌محور + تقسیم‌کننده",
+  "description": "مقاومت رفتاری با table() از دما؛ خروجی تقسیم‌کننده‌ی ولتاژ با ۱۰kΩ.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "NTC_DIV",
+    "label": "ترمیستور + تقسیم‌کننده",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "VCC",
+        "side": "T"
+      },
+      {
+        "n": "OUT",
+        "side": "R"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "celsius",
+        "label": "دما",
+        "type": "range",
+        "min": -20,
+        "max": 120,
+        "default": 25,
+        "unit": "°C"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "NTC",
+      "subtitle": "{celsius}°C"
+    },
+    "model": {
+      "sources": [
+        {
+          "type": "I",
+          "out": [
+            "VCC",
+            "OUT"
+          ],
+          "expr": "V(VCC,OUT)/table(celsius,\"-20:98000,0:32000,25:10000,50:3600,100:680,120:400\")"
+        }
+      ],
+      "subckt": {
+        "components": [
+          {
+            "ref": "RB",
+            "type": "R",
+            "props": {
+              "value": "10k"
+            },
+            "pins": {
+              "1": "OUT",
+              "2": "GND"
+            }
+          }
+        ]
+      }
+    },
+    "tests": [
+      {
+        "name": "۲۵ درجه → نیمه‌ی VCC",
+        "drive": {
+          "VCC": 5
+        },
+        "props": {
+          "celsius": 25
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 2.5,
+            "tol": 0.05
+          }
+        ]
+      },
+      {
+        "name": "۵۰ درجه",
+        "drive": {
+          "VCC": 5
+        },
+        "props": {
+          "celsius": 50
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 3.676,
+            "tol": 0.08
+          }
+        ]
+      }
+    ]
+  }
+}

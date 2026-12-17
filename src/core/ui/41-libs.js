@@ -1,0 +1,41 @@
+/* ---------------- کتابخانه‌ها ---------------- */
+const LIBS = [
+  ['Arduino Core', 'Uno / ESP32', 'pinMode ، digitalWrite/Read ، analogRead/Write ، analogReadResolution ، tone/noTone ، delay/delayMicroseconds ، millis/micros ، map ، constrain ، random ، bitRead/Write ، shiftOut ، pulseIn ، attachInterrupt'],
+  ['Serial', 'Uno / ESP32', 'begin ، print/println (با HEX/BIN/تعداد اعشار) ، printf (ESP32) ، write ، available ، read ، readString ، readStringUntil ، parseInt/Float'],
+  ['Servo', 'Uno / ESP32', 'attach(pin[,min,max]) ، write ، writeMicroseconds ، read ، detach — پالس ۵۰Hz واقعی'],
+  ['LiquidCrystal', 'Uno / ESP32', 'LiquidCrystal(rs,en,d4,d5,d6,d7) ← begin ، print ، setCursor ، clear ، home ، cursor ، blink ، display ، createChar (بی‌اثر)'],
+  ['LiquidCrystal_I2C', 'Uno / ESP32', 'LiquidCrystal_I2C(addr,cols,rows) ← init ، backlight ، print ، setCursor ، clear — بررسی آدرس و پایه‌های SDA/SCL'],
+  ['DHT', 'Uno / ESP32', 'DHT(pin,type) ← begin ، readTemperature([fahrenheit]) ، readHumidity'],
+  ['Adafruit_NeoPixel', 'Uno / ESP32', 'begin ، setPixelColor ، Color ، ColorHSV ، fill ، clear ، setBrightness ، show ، numPixels'],
+  ['Adafruit_SSD1306 + GFX', 'Uno / ESP32', 'begin ، display ، clearDisplay ، setCursor ، setTextSize/Color ، print/println ، drawPixel ، drawLine ، drawRect ، fillRect ، drawCircle ، fillCircle ، drawTriangle ، drawBitmap (PROGMEM) ، invertDisplay — فونت ۵×۷'],
+  ['Adafruit_ST7735 / ILI9341 (TFT رنگی)', 'Uno / ESP32', 'initR/begin ، setRotation ، fillScreen ، color565 ، print/println ، setTextColor(fg,bg) ، drawPixel/Line/Rect/Circle/Triangle ، fillRect/Circle/Triangle ، ثابت‌های ST77XX_* و ILI9341_*'],
+  ['WiFi مجازی', 'ESP32', 'WiFi.begin(ssid, pass) به شبکه‌های SimNet/12345678 ، Wokwi-GUEST و VoltaLab (بدون رمز) وصل می‌شود؛ رمز اشتباه → WL_CONNECT_FAILED ؛ status ، localIP ، RSSI ، waitForConnectResult — شبکه‌ها و سرورها در تب «شبکه» قابل تنظیم‌اند'],
+  ['HTTPClient', 'ESP32', 'begin(url) ، GET ، POST ، PUT ، addHeader ، getString ، end ؛ سرور شبیه‌سازی‌شده: sim.local/time ، /random ، /echo?… ، httpbin.org/get ، worldtimeapi ، open-meteo ، ip-api ، thingspeak ؛ پاسخ دلخواه با JSON «http» در تب شبکه (دامنه‌ی ناشناس → ‎-1‎)'],
+  ['PubSubClient (MQTT)', 'ESP32', 'setServer ، setCallback ، connect ، subscribe (wildcard + و #) ، publish (با retain) ، loop ، connected ، state — بروکر مجازی مشترک بین همه‌ی بردهای پروژه (broker.hivemq.com ، test.mosquitto.org ، broker.sim.local …) و «feed»های دوره‌ای در تب شبکه'],
+  ['FreeRTOS Queue', 'ESP32', 'xQueueCreate ، xQueueSend/ToFront ، xQueueReceive/Peek (با &متغیر) ، uxQueueMessagesWaiting ، xQueueReset'],
+  ['Keypad', 'Uno / ESP32', 'Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS) ، getKey() ، getState() ، ثابت‌های NO_KEY/PRESSED/HOLD/RELEASED'],
+  ['Encoder (PJRC)', 'Uno / ESP32', 'Encoder(pin1, pin2) ، read() ، write(v) ، readAndReset() — ۴ شمارش برای هر کلیک؛ با ISR مجازی در هر گام شبیه‌سازی'],
+  ['74HC595 با shiftOut', 'Uno / ESP32', 'shiftOut(data, clock, MSBFIRST/LSBFIRST, val) و bit-bang دستی ؛ زنجیره‌ی چند چیپ'],
+  ['RTClib (DS3231)', 'Uno / ESP32', 'RTC_DS3231 (begin ، now ، adjust ، lostPower ، getTemperature) ، DateTime (year/month/day/hour/minute/second ، dayOfTheWeek ، unixtime ، toString(\"YYYY-MM-DD hh:mm:ss\")) ، __DATE__ و __TIME__'],
+  ['Wire (I2C واقعی)', 'Uno / ESP32', 'beginTransmission ، write ، endTransmission (کد 2 اگر دستگاه نباشد) ، requestFrom ، read ، available — دستگاه‌ها: MPU6050 ، BMP280 با رجیستر واقعی ؛ OLED/LCD هم ACK می‌دهند'],
+  ['MPU6050 / BMP280', 'Uno / ESP32', 'Adafruit_MPU6050 (begin ، getEvent) ، MPU6050 ساده (begin ، update ، getAccX ، getAngleX …) ، Adafruit_BMP280 (begin ، readTemperature/Pressure/Altitude)'],
+  ['UART بین بردها', 'Uno / ESP32', 'SoftwareSerial(rx,tx) روی هر پایه ؛ ESP32: Serial1/Serial2.begin(baud, SERIAL_8N1, rx, tx) ؛ Uno: Serial روی D0/D1 ؛ تحویل فقط وقتی TX یک برد به RX دیگری وصل باشد و baud یکی باشد (وگرنه «?»)'],
+  ['FreeRTOS', 'ESP32', 'xTaskCreate / xTaskCreatePinnedToCore ، vTaskDelay / pdMS_TO_TICKS ، vTaskDelete ، taskYIELD ، mutex/semaphore (xSemaphoreCreateMutex/Binary ، Take ، Give) — زمان‌بندی هم‌کاری (cooperative)'],
+  ['تایمر سخت‌افزاری', 'Uno / ESP32', 'ESP32: timerBegin ، timerAttachInterrupt ، timerAlarmWrite/Enable (و API نسخه‌ی ۳ timerAlarm) ؛ Uno: Timer1.initialize/attachInterrupt ؛ ISR در زمان شبیه‌سازی اجرا می‌شود (IRAM_ATTR نادیده گرفته می‌شود)'],
+  ['Stepper', 'Uno / ESP32', 'Stepper(steps, p1, p2, p3, p4) ، setSpeed(rpm) ، step(n) مسدودکننده در زمان شبیه‌سازی — با L298N و موتور پله‌ای'],
+  ['STM32 (Blue Pill / Nucleo)', 'STM32', 'هسته‌ی Arduino_Core_STM32 با نام پایه‌های PA0/PB3/PC13 ، Serial1..3 ؛ کد C با HAL: HAL_GPIO_WritePin/ReadPin/TogglePin/Init ، HAL_Delay ، GPIOx->ODR/BSRR/MODER/CRL/CRH ، ساختارهای CubeMX (GPIO_InitTypeDef …) و int main(void)'],
+  ['C خالص AVR', 'Uno / Nano', 'int main بدون setup/loop ، DDRx/PORTx/PINx ، _BV ، _delay_ms ، bit_is_set/clear ، F_CPU'],
+  ['چندفایلی', 'همه‌ی بردها', 'props.files = {"motor.h": "…"} ؛ #include "motor.h" درون‌خطی می‌شود و فایل‌های .ino/.c/.cpp اضافه به‌ترتیب به انتها می‌چسبند (مثل تب‌های Arduino)'],
+  ['AccelStepper', 'Uno / ESP32', 'DRIVER (STEP/DIR با A4988) ، FULL2WIRE ، FULL4WIRE ، HALF4WIRE ؛ setMaxSpeed ، setAcceleration ، setSpeed ، moveTo ، move ، run ، runSpeed ، runToPosition ، runToNewPosition ، distanceToGo ، currentPosition ، setCurrentPosition ، stop ، setPinsInverted ، setEnablePin — همان الگوریتم شتاب کتابخانه‌ی اصلی'],
+  ['SPI', 'Uno / ESP32', 'SPI.begin ، transfer (ساختگی؛ نمایشگرهای TFT جداگانه بررسی می‌شوند)'],
+  ['EEPROM', 'Uno / ESP32', 'read ، write ، update ، put ، get ، begin ، commit (حافظه در هر اجرا ریست می‌شود)'],
+  ['WiFi (مجازی)', 'ESP32', 'mode ، begin ، status ، localIP ، RSSI ، SSID ، macAddress ، disconnect — همیشه «متصل»'],
+  ['ESP32 LEDC / DAC', 'ESP32', 'ledcAttach ، ledcWrite ، ledcSetup ، ledcAttachPin ، dacWrite ، analogWriteResolution/Frequency ، touchRead (ثابت)'],
+  ['MicroPython', 'ESP32', 'machine.Pin / PWM / ADC / DAC / Timer / I2C ، time.sleep/sleep_ms/ticks_ms ، print(sep,end) ، f-string و %-formatting و str.format ، def با آرگومان نام‌دار ، class و وراثت و super() ، lambda ، list comprehension ، tuple/slice/اندیس منفی ، dict ، try/except ، global ، import ... as ... ؛ ماژول‌ها: network (WLAN مجازی) ، ujson ، dht ، neopixel ، ssd1306 ، math ، random ، gc ، sys'],
+  ['JavaScript', 'Uno / ESP32', 'توابع Arduino + console.log ؛ setup()/loop() اختیاری؛ delay() خودکار مسدودکننده است (نیازی به await نیست)'],
+  ['C++ زبان', 'Uno / ESP32', 'int/long/byte با سرریز و تقسیم صحیح مثل C ، struct ، enum ، class (constructor ، لیست مقداردهی ، متد ، وراثت ساده ؛ متدها همیشه مجازی‌اند) ، const ، static ، آرایه ، #define ، cast ، String'],
+  ['پشتیبانی‌نشده', '—', 'WiFiServer / AsyncWebServer / WebServer (میزبانی وب) ، SD ، U8g2 ، TFT_eSPI ، Bluetooth ، template و operator overloading ، async/await و with در پایتون ، urequests/socket']
+];
+function showLibs() { const t = h('table', { class: 't' }, h('tr', null, h('th', null, 'کتابخانه'), h('th', null, 'برد'), h('th', null, 'توابع'))); LIBS.forEach(l => t.append(h('tr', null, h('td', { class: 'n' }, l[0]), h('td', { class: 'n' }, l[1]), h('td', { class: 'n', style: 'white-space:normal;direction:rtl' }, l[2])))); const pl = listPlugins(), pt = h('table', { class: 't' }, h('tr', null, h('th', null, 'افزونه'), h('th', null, 'نسخه'), h('th', null, 'توضیح')));
+  pl.forEach(p => pt.append(h('tr', null, h('td', { class: 'n' }, p.name), h('td', { class: 'n' }, p.version), h('td', { class: 'n', style: 'white-space:normal;direction:rtl' }, p.description || ''))));
+  modal('کتابخانه‌ها و زبان‌های پشتیبانی‌شده', [t, h('h4', null, 'افزونه‌های بارگذاری‌شده'), pl.length ? pt : h('p', { class: 'muted' }, 'هیچ افزونه‌ای در این نسخه بارگذاری نشده است (فقط هسته).')]); }

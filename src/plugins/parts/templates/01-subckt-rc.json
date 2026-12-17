@@ -1,0 +1,98 @@
+{
+  "id": "subckt-rc",
+  "name": "فیلتر RC (زیرمدار)",
+  "description": "قطعه از R و C داخلی ساخته می‌شود؛ ویژگی‌ها با {r} و {c} به قطعات داخلی می‌رسند.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "RC_FILTER",
+    "label": "فیلتر پایین‌گذر RC",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "IN",
+        "side": "L"
+      },
+      {
+        "n": "OUT",
+        "side": "R"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "r",
+        "label": "مقاومت",
+        "type": "num",
+        "default": "1k",
+        "unit": "Ω"
+      },
+      {
+        "key": "c",
+        "label": "خازن",
+        "type": "num",
+        "default": "100n",
+        "unit": "F"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "RC",
+      "subtitle": "{r} / {c}"
+    },
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "R1",
+            "type": "R",
+            "props": {
+              "value": "{r}"
+            },
+            "pins": {
+              "1": "IN",
+              "2": "OUT"
+            }
+          },
+          {
+            "ref": "C1",
+            "type": "C",
+            "props": {
+              "value": "{c}"
+            },
+            "pins": {
+              "1": "OUT",
+              "2": "GND"
+            }
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "فیلتر پایین‌گذر مرتبه‌ی اول؛ fc = 1/(2πRC)",
+      "notes": [
+        "برای تحلیل AC/Bode خروجی OUT را انتخاب کنید."
+      ]
+    },
+    "tests": [
+      {
+        "name": "DC عبور می‌کند",
+        "drive": {
+          "IN": 5
+        },
+        "time": 0.005,
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 5,
+            "tol": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

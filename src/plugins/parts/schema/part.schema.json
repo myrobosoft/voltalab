@@ -1,0 +1,829 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "$id": "https://voltalab/part.schema.json",
+ "title": "VoltaLab custom part v1",
+ "type": "object",
+ "required": [
+  "type",
+  "pins"
+ ],
+ "properties": {
+  "format": {
+   "const": "voltalab-part"
+  },
+  "version": {
+   "const": 1
+  },
+  "type": {
+   "type": "string",
+   "pattern": "^[A-Z][A-Z0-9_]{1,23}$"
+  },
+  "label": {
+   "type": "string"
+  },
+  "group": {
+   "type": "string"
+  },
+  "prefix": {
+   "type": "string",
+   "pattern": "^[A-Z]{1,4}$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "pins": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 80,
+   "items": {
+    "type": "object",
+    "required": [
+     "n"
+    ],
+    "properties": {
+     "n": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_+\\-−#]{1,12}$"
+     },
+     "side": {
+      "enum": [
+       "L",
+       "R",
+       "T",
+       "B"
+      ]
+     },
+     "x": {
+      "type": "integer"
+     },
+     "y": {
+      "type": "integer"
+     },
+     "kind": {
+      "enum": [
+       "io",
+       "gnd",
+       "pwr",
+       "nc",
+       "in",
+       "out",
+       "v5",
+       "v33"
+      ]
+     },
+     "hidden": {
+      "type": "boolean"
+     },
+     "desc": {
+      "type": "string"
+     },
+     "num": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "type": {
+      "enum": [
+       "power",
+       "input",
+       "output",
+       "bidir",
+       "analog",
+       "passive",
+       "nc",
+       "open-drain",
+       "clock"
+      ]
+     },
+     "alt": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "gpio": {
+      "type": [
+       "integer",
+       "boolean"
+      ]
+     }
+    }
+   }
+  },
+  "symbol": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "enum": [
+      "box",
+      "triangle",
+      "shapes",
+      "package"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "subtitle": {
+     "type": "string"
+    },
+    "color": {
+     "type": "string"
+    },
+    "width": {
+     "type": "integer"
+    },
+    "leads": {
+     "type": "boolean"
+    },
+    "shapes": {
+     "type": "array",
+     "maxItems": 400,
+     "items": {
+      "type": "object",
+      "required": [
+       "t"
+      ],
+      "properties": {
+       "t": {
+        "enum": [
+         "line",
+         "rect",
+         "circle",
+         "poly",
+         "arc",
+         "text"
+        ]
+       },
+       "visible": {
+        "type": "string"
+       },
+       "stroke": {
+        "type": "string"
+       },
+       "fill": {
+        "type": "string"
+       },
+       "lw": {
+        "type": "number"
+       },
+       "fillIf": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "if",
+          "color"
+         ],
+         "properties": {
+          "if": {
+           "type": "string"
+          },
+          "color": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "strokeIf": {
+        "type": "array"
+       }
+      }
+     }
+    },
+    "package": {
+     "type": "string",
+     "description": "DIP8 SOIC16 TSSOP20 SIP6 SOT23-5 TO92 TO220 TQFP32 QFN48 AXIAL MODULE …"
+    },
+    "marking": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 4
+    },
+    "bodyColor": {
+     "type": "string"
+    },
+    "pcb": {
+     "type": "object",
+     "properties": {
+      "color": {
+       "type": "string"
+      },
+      "silk": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "decor": {
+     "type": "array"
+    }
+   }
+  },
+  "props": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "key"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,23}$"
+     },
+     "label": {
+      "type": "string"
+     },
+     "type": {
+      "enum": [
+       "num",
+       "range",
+       "sel",
+       "bool",
+       "text"
+      ]
+     },
+     "default": {},
+     "unit": {
+      "type": "string"
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "options": {
+      "type": "array"
+     }
+    }
+   }
+  },
+  "model": {
+   "type": "object",
+   "properties": {
+    "subckt": {
+     "type": "object",
+     "required": [
+      "components"
+     ],
+     "properties": {
+      "components": {
+       "type": "array",
+       "maxItems": 200,
+       "items": {
+        "type": "object",
+        "required": [
+         "ref",
+         "type",
+         "pins"
+        ],
+        "properties": {
+         "ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+         },
+         "type": {
+          "type": "string"
+         },
+         "props": {
+          "type": "object"
+         },
+         "pins": {
+          "type": "object",
+          "additionalProperties": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "sources": {
+     "type": "array",
+     "maxItems": 50,
+     "items": {
+      "type": "object",
+      "required": [
+       "type",
+       "out",
+       "expr"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "V",
+         "I"
+        ]
+       },
+       "out": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 2,
+        "items": {
+         "type": "string"
+        }
+       },
+       "expr": {
+        "type": "string"
+       },
+       "rout": {
+        "type": [
+         "number",
+         "string"
+        ]
+       },
+       "min": {
+        "type": "number"
+       },
+       "max": {
+        "type": "number"
+       }
+      }
+     }
+    },
+    "logic": {
+     "type": "object",
+     "required": [
+      "outputs"
+     ],
+     "properties": {
+      "vdd": {
+       "type": "string"
+      },
+      "gnd": {
+       "type": "string"
+      },
+      "vddDefault": {
+       "type": "number"
+      },
+      "threshold": {
+       "type": "number",
+       "exclusiveMinimum": 0,
+       "exclusiveMaximum": 1
+      },
+      "rout": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "tpd": {
+       "type": [
+        "number",
+        "string"
+       ]
+      },
+      "state": {
+       "type": "object"
+      },
+      "on": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "when": {
+          "type": "string"
+         },
+         "do": {
+          "type": [
+           "string",
+           "array"
+          ]
+         }
+        }
+       }
+      },
+      "outputs": {
+       "type": "object"
+      }
+     }
+    },
+    "i2c": {
+     "type": "object",
+     "required": [
+      "sda",
+      "scl",
+      "address",
+      "registers"
+     ],
+     "properties": {
+      "sda": {
+       "type": "string"
+      },
+      "scl": {
+       "type": "string"
+      },
+      "address": {
+       "type": [
+        "integer",
+        "string"
+       ]
+      },
+      "state": {
+       "type": "object"
+      },
+      "registers": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "required": [
+         "addr"
+        ],
+        "properties": {
+         "addr": {
+          "type": [
+           "integer",
+           "string"
+          ]
+         },
+         "bytes": {
+          "enum": [
+           1,
+           2,
+           3,
+           4
+          ]
+         },
+         "endian": {
+          "enum": [
+           "big",
+           "little"
+          ]
+         },
+         "value": {
+          "type": "string"
+         },
+         "store": {
+          "type": "string"
+         },
+         "writable": {
+          "type": "boolean"
+         },
+         "signed": {
+          "type": "boolean"
+         },
+         "onWrite": {
+          "type": [
+           "string",
+           "array"
+          ]
+         },
+         "name": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "regWidth": {
+       "enum": [
+        1,
+        2,
+        4
+       ]
+      }
+     }
+    },
+    "mcu": {
+     "type": "object",
+     "properties": {
+      "family": {
+       "enum": [
+        "avr",
+        "esp32",
+        "rp2040",
+        "stm32",
+        "generic"
+       ]
+      },
+      "vcc": {
+       "type": "number"
+      },
+      "adcBits": {
+       "type": "integer"
+      },
+      "pwmBits": {
+       "type": "integer"
+      },
+      "pwmFreq": {
+       "type": "number"
+      },
+      "pwm": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "led": {
+       "type": "object",
+       "properties": {
+        "pin": {
+         "type": "string"
+        },
+        "activeLow": {
+         "type": "boolean"
+        }
+       }
+      },
+      "i2c": {
+       "type": "object"
+      },
+      "spi": {
+       "type": "object"
+      },
+      "console": {
+       "type": "object"
+      },
+      "uarts": {
+       "type": "array"
+      },
+      "adcChannels": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "names": {
+       "type": "object"
+      },
+      "langs": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "cpp",
+         "py",
+         "js"
+        ]
+       }
+      },
+      "avrRegs": {
+       "type": "boolean"
+      },
+      "hal": {
+       "type": "boolean"
+      }
+     }
+    },
+    "spi": {
+     "type": "object",
+     "properties": {
+      "mosi": {
+       "type": "string"
+      },
+      "miso": {
+       "type": "string"
+      },
+      "sck": {
+       "type": "string"
+      },
+      "cs": {
+       "type": "string"
+      },
+      "mode": {
+       "enum": [
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "csActive": {
+       "enum": [
+        "low",
+        "high"
+       ]
+      },
+      "vdd": {
+       "type": "string"
+      },
+      "gnd": {
+       "type": "string"
+      },
+      "state": {
+       "type": "object"
+      },
+      "in": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "bit": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "len": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+         }
+        }
+       }
+      },
+      "out": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "from": {
+          "type": "integer",
+          "minimum": 0
+         },
+         "len": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 31
+         },
+         "value": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "on": {
+       "type": "array"
+      },
+      "begin": {
+       "type": "array"
+      },
+      "end": {
+       "type": "array"
+      }
+     },
+     "required": [
+      "sck",
+      "cs"
+     ]
+    },
+    "uart": {
+     "type": "object",
+     "properties": {
+      "rx": {
+       "type": "string"
+      },
+      "tx": {
+       "type": "string"
+      },
+      "baud": {
+       "type": "integer"
+      },
+      "vdd": {
+       "type": "string"
+      },
+      "state": {
+       "type": "object"
+      },
+      "emit": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "every": {},
+         "after": {},
+         "text": {
+          "type": "string"
+         },
+         "bytes": {
+          "type": "array"
+         }
+        }
+       }
+      },
+      "on": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "match": {
+          "type": "string"
+         },
+         "regex": {
+          "type": "string"
+         },
+         "matchBytes": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          }
+         },
+         "reply": {
+          "type": "string"
+         },
+         "replyBytes": {
+          "type": "array"
+         },
+         "do": {
+          "type": "array"
+         },
+         "clear": {
+          "type": "boolean"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "doc": {
+   "type": "object"
+  },
+  "tests": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "props": {
+      "type": "object"
+     },
+     "drive": {
+      "type": "object"
+     },
+     "ground": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "loads": {
+      "type": "object"
+     },
+     "time": {
+      "type": "number"
+     },
+     "events": {
+      "type": "array"
+     },
+     "checks": {
+      "type": "array"
+     }
+    }
+   }
+  },
+  "source": {
+   "type": "object",
+   "properties": {
+    "manufacturer": {
+     "type": "string"
+    },
+    "partNumber": {
+     "type": "string"
+    },
+    "datasheet": {
+     "type": "string"
+    },
+    "revision": {
+     "type": "string"
+    },
+    "package": {
+     "type": "string"
+    }
+   }
+  },
+  "ratings": {
+   "type": "array",
+   "maxItems": 60,
+   "items": {
+    "type": "object",
+    "properties": {
+     "pin": {
+      "type": "string"
+     },
+     "between": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+       "type": "string"
+      }
+     },
+     "min": {
+      "type": "number"
+     },
+     "max": {
+      "type": "number"
+     },
+     "abs": {
+      "type": [
+       "number",
+       "array"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

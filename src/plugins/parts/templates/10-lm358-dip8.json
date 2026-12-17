@@ -1,0 +1,184 @@
+{
+  "id": "lm358-dip8",
+  "name": "LM358 (DIP-8) — دوتایی آپ‌امپ",
+  "description": "دو آپ‌امپ با سوینگ خروجی تا VCC−۱٫۵V (در ۵V: ۳٫۵V) و تا نزدیک GND؛ پایه‌بندی دیتاشیت.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "LM358_DIP8",
+    "label": "LM358 دو آپ‌امپ (DIP-8)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Texas Instruments",
+      "partNumber": "LM358",
+      "datasheet": "SLOS068",
+      "revision": "Rev. W",
+      "package": "PDIP-8 (P)"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "DIP8",
+      "title": "LM358",
+      "marking": [
+        "LM358N"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "OUT1",
+        "type": "output"
+      },
+      {
+        "num": 2,
+        "n": "IN1-",
+        "type": "input"
+      },
+      {
+        "num": 3,
+        "n": "IN1+",
+        "type": "input"
+      },
+      {
+        "num": 4,
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power",
+        "desc": "VCC− (زمین)"
+      },
+      {
+        "num": 5,
+        "n": "IN2+",
+        "type": "input"
+      },
+      {
+        "num": 6,
+        "n": "IN2-",
+        "type": "input"
+      },
+      {
+        "num": 7,
+        "n": "OUT2",
+        "type": "output"
+      },
+      {
+        "num": 8,
+        "n": "VCC",
+        "type": "power",
+        "desc": "VCC+ ۳ تا ۳۲V"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 3,
+        "max": 32,
+        "abs": 32
+      },
+      {
+        "pin": "IN1+",
+        "abs": [
+          -0.3,
+          32
+        ]
+      },
+      {
+        "pin": "IN1-",
+        "abs": [
+          -0.3,
+          32
+        ]
+      },
+      {
+        "pin": "IN2+",
+        "abs": [
+          -0.3,
+          32
+        ]
+      },
+      {
+        "pin": "IN2-",
+        "abs": [
+          -0.3,
+          32
+        ]
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "A1",
+            "type": "OPAMP",
+            "props": {
+              "vmax": "3.5",
+              "vmin": "0.05"
+            },
+            "pins": {
+              "+": "IN1+",
+              "-": "IN1-",
+              "OUT": "OUT1"
+            }
+          },
+          {
+            "ref": "A2",
+            "type": "OPAMP",
+            "props": {
+              "vmax": "3.5",
+              "vmin": "0.05"
+            },
+            "pins": {
+              "+": "IN2+",
+              "-": "IN2-",
+              "OUT": "OUT2"
+            }
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "آپ‌امپ تک‌تغذیه‌ی عمومی",
+      "notes": [
+        "حد خروجی در مدل ثابت است (vmax=3.5V ، vmin=0.05V مناسب ۵V)؛ برای تغذیه‌ی دیگر props کامپوننت‌های داخلی را در JSON عوض کنید."
+      ]
+    },
+    "tests": [
+      {
+        "name": "IN+ > IN− → خروجی بالا",
+        "drive": {
+          "VCC": 5,
+          "IN1+": 1,
+          "IN1-": 0
+        },
+        "loads": {
+          "OUT1": "10k"
+        },
+        "checks": [
+          {
+            "pin": "OUT1",
+            "approx": 3.5,
+            "tol": 0.3
+          }
+        ]
+      },
+      {
+        "name": "IN+ < IN− → خروجی پایین",
+        "drive": {
+          "VCC": 5,
+          "IN1+": 0,
+          "IN1-": 1
+        },
+        "loads": {
+          "OUT1": "10k"
+        },
+        "checks": [
+          {
+            "pin": "OUT1",
+            "approx": 0.05,
+            "tol": 0.2
+          }
+        ]
+      }
+    ]
+  }
+}

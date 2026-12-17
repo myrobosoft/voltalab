@@ -1,0 +1,119 @@
+{
+  "id": "led-indicator",
+  "name": "نشانگر با نماد دلخواه",
+  "description": "نماد shapes با LED که با ولتاژ ورودی روشن می‌شود (fillIf).",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "LAMP_IND",
+    "label": "لامپ نشانگر",
+    "prefix": "IND",
+    "pins": [
+      {
+        "n": "IN",
+        "x": -3,
+        "y": 0
+      },
+      {
+        "n": "GND",
+        "x": 3,
+        "y": 0,
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "rload",
+        "label": "مقاومت داخلی",
+        "type": "num",
+        "default": "1k",
+        "unit": "Ω"
+      }
+    ],
+    "symbol": {
+      "kind": "shapes",
+      "shapes": [
+        {
+          "t": "line",
+          "x1": -3,
+          "y1": 0,
+          "x2": -1,
+          "y2": 0
+        },
+        {
+          "t": "line",
+          "x1": 1,
+          "y1": 0,
+          "x2": 3,
+          "y2": 0
+        },
+        {
+          "t": "circle",
+          "x": 0,
+          "y": 0,
+          "r": 1,
+          "stroke": "#9aa7b8",
+          "fill": "#2a3140",
+          "fillIf": [
+            {
+              "if": "V(IN)>4",
+              "color": "#ffd23f"
+            },
+            {
+              "if": "V(IN)>1.5",
+              "color": "#8a6d1a"
+            }
+          ]
+        },
+        {
+          "t": "line",
+          "x1": -0.7,
+          "y1": -0.7,
+          "x2": 0.7,
+          "y2": 0.7,
+          "stroke": "#9aa7b8"
+        },
+        {
+          "t": "line",
+          "x1": -0.7,
+          "y1": 0.7,
+          "x2": 0.7,
+          "y2": -0.7,
+          "stroke": "#9aa7b8"
+        }
+      ]
+    },
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "R1",
+            "type": "R",
+            "props": {
+              "value": "{rload}"
+            },
+            "pins": {
+              "1": "IN",
+              "2": "GND"
+            }
+          }
+        ]
+      }
+    },
+    "tests": [
+      {
+        "name": "ولتاژ ورودی",
+        "drive": {
+          "IN": 5
+        },
+        "checks": [
+          {
+            "v": "IN",
+            "approx": 5,
+            "tol": 0.05
+          }
+        ]
+      }
+    ]
+  }
+}

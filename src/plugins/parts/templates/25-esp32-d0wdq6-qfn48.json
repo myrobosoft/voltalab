@@ -1,0 +1,467 @@
+{
+  "id": "esp32-d0wdq6-qfn48",
+  "name": "ESP32-D0WDQ6 (QFN-48 6×6) — MCU از روی دیتاشیت",
+  "description": "تراشه‌ی ESP32 با جدول پایه‌ی رسمی (Datasheet V3.4 جدول ۱) و حدود جدول ۱۱–۱۳: پایه‌های ۳۴–۳۹ فقط ورودی ؛ ۳٫۶V حداکثر ؛ جریان تجمعی ۱۲۰۰mA.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "ESP32_D0WDQ6_QFN48",
+    "label": "ESP32-D0WDQ6 (QFN-48)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Espressif",
+      "partNumber": "ESP32-D0WDQ6",
+      "datasheet": "ESP32 Series Datasheet V3.4 — Table 1 p.8–10 ، Table 11–13 p.35–36",
+      "revision": "V3.4 (2020)",
+      "package": "QFN48 6×6"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "QFN48",
+      "title": "ESP32",
+      "marking": [
+        "ESP32-D0WDQ6",
+        "Espressif"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "VDDA",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 2,
+        "n": "LNA_IN",
+        "gpio": false,
+        "kind": "nc",
+        "type": "analog"
+      },
+      {
+        "num": 3,
+        "n": "VDD3P3",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 4,
+        "n": "VDD3P3_B",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 5,
+        "n": "SENSOR_VP",
+        "gpio": 36,
+        "type": "input"
+      },
+      {
+        "num": 6,
+        "n": "SENSOR_CAPP",
+        "gpio": 37,
+        "type": "input"
+      },
+      {
+        "num": 7,
+        "n": "SENSOR_CAPN",
+        "gpio": 38,
+        "type": "input"
+      },
+      {
+        "num": 8,
+        "n": "SENSOR_VN",
+        "gpio": 39,
+        "type": "input"
+      },
+      {
+        "num": 9,
+        "n": "CHIP_PU",
+        "gpio": false,
+        "type": "input",
+        "desc": "High: on ، Low: off — شناور رها نشود"
+      },
+      {
+        "num": 10,
+        "n": "VDET_1",
+        "gpio": 34,
+        "type": "input"
+      },
+      {
+        "num": 11,
+        "n": "VDET_2",
+        "gpio": 35,
+        "type": "input"
+      },
+      {
+        "num": 12,
+        "n": "32K_XP",
+        "gpio": 32,
+        "type": "bidir"
+      },
+      {
+        "num": 13,
+        "n": "32K_XN",
+        "gpio": 33,
+        "type": "bidir"
+      },
+      {
+        "num": 14,
+        "n": "GPIO25",
+        "gpio": 25,
+        "type": "bidir"
+      },
+      {
+        "num": 15,
+        "n": "GPIO26",
+        "gpio": 26,
+        "type": "bidir"
+      },
+      {
+        "num": 16,
+        "n": "GPIO27",
+        "gpio": 27,
+        "type": "bidir"
+      },
+      {
+        "num": 17,
+        "n": "MTMS",
+        "gpio": 14,
+        "type": "bidir"
+      },
+      {
+        "num": 18,
+        "n": "MTDI",
+        "gpio": 12,
+        "type": "bidir"
+      },
+      {
+        "num": 19,
+        "n": "VDD3P3_RTC",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 20,
+        "n": "MTCK",
+        "gpio": 13,
+        "type": "bidir"
+      },
+      {
+        "num": 21,
+        "n": "MTDO",
+        "gpio": 15,
+        "type": "bidir"
+      },
+      {
+        "num": 22,
+        "n": "GPIO2",
+        "gpio": 2,
+        "type": "bidir"
+      },
+      {
+        "num": 23,
+        "n": "GPIO0",
+        "gpio": 0,
+        "type": "bidir"
+      },
+      {
+        "num": 24,
+        "n": "GPIO4",
+        "gpio": 4,
+        "type": "bidir"
+      },
+      {
+        "num": 25,
+        "n": "GPIO16",
+        "gpio": 16,
+        "type": "bidir"
+      },
+      {
+        "num": 26,
+        "n": "VDD_SDIO",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 27,
+        "n": "GPIO17",
+        "gpio": 17,
+        "type": "bidir"
+      },
+      {
+        "num": 28,
+        "n": "SD_DATA_2",
+        "gpio": 9,
+        "type": "bidir"
+      },
+      {
+        "num": 29,
+        "n": "SD_DATA_3",
+        "gpio": 10,
+        "type": "bidir"
+      },
+      {
+        "num": 30,
+        "n": "SD_CMD",
+        "gpio": 11,
+        "type": "bidir"
+      },
+      {
+        "num": 31,
+        "n": "SD_CLK",
+        "gpio": 6,
+        "type": "bidir"
+      },
+      {
+        "num": 32,
+        "n": "SD_DATA_0",
+        "gpio": 7,
+        "type": "bidir"
+      },
+      {
+        "num": 33,
+        "n": "SD_DATA_1",
+        "gpio": 8,
+        "type": "bidir"
+      },
+      {
+        "num": 34,
+        "n": "GPIO5",
+        "gpio": 5,
+        "type": "bidir"
+      },
+      {
+        "num": 35,
+        "n": "GPIO18",
+        "gpio": 18,
+        "type": "bidir"
+      },
+      {
+        "num": 36,
+        "n": "GPIO23",
+        "gpio": 23,
+        "type": "bidir"
+      },
+      {
+        "num": 37,
+        "n": "VDD3P3_CPU",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 38,
+        "n": "GPIO19",
+        "gpio": 19,
+        "type": "bidir"
+      },
+      {
+        "num": 39,
+        "n": "GPIO22",
+        "gpio": 22,
+        "type": "bidir"
+      },
+      {
+        "num": 40,
+        "n": "U0RXD",
+        "gpio": 3,
+        "type": "bidir"
+      },
+      {
+        "num": 41,
+        "n": "U0TXD",
+        "gpio": 1,
+        "type": "bidir"
+      },
+      {
+        "num": 42,
+        "n": "GPIO21",
+        "gpio": 21,
+        "type": "bidir"
+      },
+      {
+        "num": 43,
+        "n": "VDDA_B",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 44,
+        "n": "XTAL_N",
+        "gpio": false,
+        "kind": "nc",
+        "type": "analog"
+      },
+      {
+        "num": 45,
+        "n": "XTAL_P",
+        "gpio": false,
+        "kind": "nc",
+        "type": "analog"
+      },
+      {
+        "num": 46,
+        "n": "VDDA_C",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 47,
+        "n": "CAP2",
+        "gpio": false,
+        "kind": "nc",
+        "type": "analog"
+      },
+      {
+        "num": 48,
+        "n": "CAP1",
+        "gpio": false,
+        "kind": "nc",
+        "type": "analog"
+      },
+      {
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power",
+        "hidden": true,
+        "desc": "پد زمین زیر تراشه (پایه ۴۹)"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VDD3P3_RTC",
+        "min": 2.3,
+        "max": 3.6,
+        "abs": 3.6,
+        "note": "جدول ۱۱–۱۲"
+      },
+      {
+        "pin": "VDD3P3",
+        "min": 2.3,
+        "max": 3.6,
+        "abs": 3.6
+      },
+      {
+        "pin": "VDD3P3_CPU",
+        "min": 1.8,
+        "max": 3.6,
+        "abs": 3.6
+      },
+      {
+        "pin": "VDDA",
+        "min": 2.3,
+        "max": 3.6,
+        "abs": 3.6
+      }
+    ],
+    "model": {
+      "mcu": {
+        "family": "esp32",
+        "vcc": 3.3,
+        "adcBits": 12,
+        "i2c": {
+          "sda": "GPIO21",
+          "scl": "GPIO22"
+        },
+        "spi": {
+          "mosi": "GPIO23",
+          "miso": "GPIO19",
+          "sck": "GPIO18"
+        },
+        "uarts": [
+          {
+            "name": "Serial2",
+            "tx": "GPIO17",
+            "rx": "GPIO16",
+            "baud": 115200
+          }
+        ],
+        "names": {
+          "GPIO36": "SENSOR_VP",
+          "GPIO37": "SENSOR_CAPP",
+          "GPIO38": "SENSOR_CAPN",
+          "GPIO39": "SENSOR_VN",
+          "GPIO34": "VDET_1",
+          "GPIO35": "VDET_2",
+          "GPIO32": "32K_XP",
+          "GPIO33": "32K_XN",
+          "GPIO25": "GPIO25",
+          "GPIO26": "GPIO26",
+          "GPIO27": "GPIO27",
+          "GPIO14": "MTMS",
+          "GPIO12": "MTDI",
+          "GPIO13": "MTCK",
+          "GPIO15": "MTDO",
+          "GPIO2": "GPIO2",
+          "GPIO0": "GPIO0",
+          "GPIO4": "GPIO4",
+          "GPIO16": "GPIO16",
+          "GPIO17": "GPIO17",
+          "GPIO9": "SD_DATA_2",
+          "GPIO10": "SD_DATA_3",
+          "GPIO11": "SD_CMD",
+          "GPIO6": "SD_CLK",
+          "GPIO7": "SD_DATA_0",
+          "GPIO8": "SD_DATA_1",
+          "GPIO5": "GPIO5",
+          "GPIO18": "GPIO18",
+          "GPIO23": "GPIO23",
+          "GPIO19": "GPIO19",
+          "GPIO22": "GPIO22",
+          "GPIO3": "U0RXD",
+          "GPIO1": "U0TXD",
+          "GPIO21": "GPIO21"
+        },
+        "supply": {
+          "pin": "VDD3P3_RTC",
+          "min": 2.3
+        },
+        "langs": [
+          "cpp",
+          "py",
+          "js"
+        ],
+        "limits": {
+          "vmax": 3.6,
+          "vmin": -0.3,
+          "iRec": 0.02,
+          "iAbs": 0.04,
+          "iTotalAbs": 1.2,
+          "verified": true,
+          "src": "ESP32 Datasheet V3.4 جدول ۱۱ و ۱۳"
+        }
+      }
+    },
+    "doc": {
+      "summary": "GPIO34..39 فقط ورودی (بدون درایور خروجی و پول‌آپ) ؛ پایه‌های راه‌اندازی: GPIO0, 2, 5, 12 (MTDI), 15 (MTDO) ؛ GPIO6..11 به فلش وصل است.",
+      "notes": [
+        "درایو پیش‌فرض ۲۰mA (۵/۱۰/۲۰/۴۰mA قابل‌تنظیم)",
+        "ADC: ±۶٪ اختلاف بین تراشه‌ها"
+      ]
+    },
+    "tests": [
+      {
+        "name": "سریال و GPIO",
+        "drive": {
+          "VDD3P3_RTC": 3.3,
+          "VDD3P3": 3.3
+        },
+        "props": {
+          "code": "void setup(){ Serial.begin(115200); Serial.println(\"esp32 ok\"); pinMode(GPIO4, OUTPUT); digitalWrite(GPIO4, HIGH); } void loop(){}"
+        },
+        "time": 0.2,
+        "checks": [
+          {
+            "serial": "esp32 ok"
+          },
+          {
+            "t": 0.1,
+            "pin": "GPIO4",
+            "approx": 3.3,
+            "tol": 0.2
+          }
+        ]
+      }
+    ]
+  }
+}

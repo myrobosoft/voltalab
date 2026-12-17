@@ -1,0 +1,130 @@
+{
+  "id": "neo6m-gps",
+  "name": "NEO-6M — ماژول GPS (UART/NMEA)",
+  "description": "هر ثانیه جمله‌ی NMEA می‌فرستد ($GPGGA و $GPRMC) با چک‌سام درست؛ مختصات و تعداد ماهواره از props. پیش‌فرض ۹۶۰۰ بود. بدون تغذیه ساکت است.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "NEO6M_GPS",
+    "label": "GPS NEO-6M",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "u-blox",
+      "partNumber": "NEO-6M",
+      "datasheet": "GPS.G6-HW-09005",
+      "revision": "Rev. 3",
+      "package": "Breakout module"
+    },
+    "props": [
+      {
+        "key": "lat",
+        "label": "عرض جغرافی (درجه)",
+        "type": "num",
+        "default": "48.1173"
+      },
+      {
+        "key": "lon",
+        "label": "طول جغرافی (درجه)",
+        "type": "num",
+        "default": "11.5167"
+      },
+      {
+        "key": "sats",
+        "label": "ماهواره‌ها",
+        "type": "num",
+        "default": "8"
+      }
+    ],
+    "symbol": {
+      "kind": "package",
+      "package": "MODULE",
+      "title": "NEO-6M GPS",
+      "pcb": {
+        "color": "#2b2f38",
+        "silk": [
+          "9600 8N1"
+        ]
+      },
+      "decor": [
+        {
+          "t": "rect",
+          "x": -1.3,
+          "y": -1.2,
+          "w": 2.6,
+          "h": 2.4,
+          "fill": "#c9a24a",
+          "stroke": "#6b5a2a",
+          "lw": 1,
+          "r": 0.1
+        },
+        {
+          "t": "text",
+          "x": 0,
+          "y": 0,
+          "s": "GPS",
+          "size": 8,
+          "fill": "#2b2f38"
+        }
+      ]
+    },
+    "pins": [
+      {
+        "n": "VCC",
+        "side": "L",
+        "type": "power"
+      },
+      {
+        "n": "GND",
+        "side": "L",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "n": "TXD",
+        "side": "R",
+        "type": "output",
+        "desc": "خروجی NMEA"
+      },
+      {
+        "n": "RXD",
+        "side": "R",
+        "type": "input",
+        "desc": "فرمان UBX/تنظیمات"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 3.0,
+        "max": 5.0,
+        "abs": 6
+      }
+    ],
+    "model": {
+      "uart": {
+        "rx": "RXD",
+        "tx": "TXD",
+        "baud": 9600,
+        "vdd": "VCC",
+        "emit": [
+          {
+            "every": 1,
+            "after": 0.3,
+            "text": "$GPGGA,123519,{floor(lat)*100+(lat-floor(lat))*60|4,9},N,{floor(lon)*100+(lon-floor(lon))*60|4,10},E,1,{sats|0,2},0.9,545.4,M,46.9,M,,*{cs}\r\n"
+          },
+          {
+            "every": 1,
+            "after": 0.4,
+            "text": "$GPRMC,123519,A,{floor(lat)*100+(lat-floor(lat))*60|4,9},N,{floor(lon)*100+(lon-floor(lon))*60|4,10},E,022.4,084.4,230394,003.1,W*{cs}\r\n"
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "NMEA 0183 ؛ lat/lon به قالب ddmm.mmmm تبدیل می‌شود (عرض ≥ ۱۰°)",
+      "notes": [
+        "چک‌سام = XOR نویسه‌های بین $ و *"
+      ]
+    }
+  }
+}

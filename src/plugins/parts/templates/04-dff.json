@@ -1,0 +1,101 @@
+{
+  "id": "dff",
+  "name": "فلیپ‌فلاپ D",
+  "description": "حافظه‌ی یک‌بیتی با لبه‌ی بالارونده‌ی ساعت.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "DFF",
+    "label": "فلیپ‌فلاپ D",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "D",
+        "side": "L"
+      },
+      {
+        "n": "CLK",
+        "side": "L"
+      },
+      {
+        "n": "Q",
+        "side": "R"
+      },
+      {
+        "n": "QN",
+        "side": "R"
+      },
+      {
+        "n": "VCC",
+        "side": "T"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "D-FF"
+    },
+    "model": {
+      "logic": {
+        "vdd": "VCC",
+        "gnd": "GND",
+        "state": {
+          "q": 0
+        },
+        "on": [
+          {
+            "when": "rising(CLK)",
+            "do": [
+              "q = in(D)"
+            ]
+          }
+        ],
+        "outputs": {
+          "Q": "q",
+          "QN": "!q"
+        }
+      }
+    },
+    "tests": [
+      {
+        "name": "نمونه‌برداری از D",
+        "drive": {
+          "VCC": 5,
+          "D": 5,
+          "CLK": {
+            "wave": "square",
+            "amp": 2.5,
+            "offset": 2.5,
+            "freq": 1000
+          }
+        },
+        "loads": {
+          "Q": "100k",
+          "QN": "100k"
+        },
+        "time": 0.003,
+        "checks": [
+          {
+            "v": "Q",
+            "approx": 5,
+            "tol": 0.2
+          },
+          {
+            "v": "QN",
+            "approx": 0,
+            "tol": 0.2
+          },
+          {
+            "state": "q",
+            "approx": 1,
+            "tol": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

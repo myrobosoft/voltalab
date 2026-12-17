@@ -1,0 +1,180 @@
+{
+  "id": "74hc595-dip16",
+  "name": "74HC595 (DIP-16) — ثبات شیفت",
+  "description": "ثبات شیفت ۸بیتی سریال-به-موازی با پایه‌بندی دیتاشیت (۱ QB … ۱۶ VCC)؛ مدل = SR595 داخلی.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "HC595_DIP16",
+    "label": "74HC595 (DIP-16)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Texas Instruments",
+      "partNumber": "SN74HC595",
+      "datasheet": "SCLS041H",
+      "revision": "Rev. H",
+      "package": "PDIP-16 (N)"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "DIP16",
+      "title": "74HC595",
+      "marking": [
+        "SN74HC595N"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "QB",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 2,
+        "n": "QC",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 3,
+        "n": "QD",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 4,
+        "n": "QE",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 5,
+        "n": "QF",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 6,
+        "n": "QG",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 7,
+        "n": "QH",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 8,
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power",
+        "desc": ""
+      },
+      {
+        "num": 9,
+        "n": "SQH",
+        "kind": "io",
+        "type": "output",
+        "desc": "QH' (خروجی سریال برای زنجیره)"
+      },
+      {
+        "num": 10,
+        "n": "SRCLR",
+        "kind": "io",
+        "type": "input",
+        "desc": "ریست غیرهمزمان فعال‌پایین"
+      },
+      {
+        "num": 11,
+        "n": "SRCLK",
+        "kind": "io",
+        "type": "input",
+        "desc": "ساعت شیفت"
+      },
+      {
+        "num": 12,
+        "n": "RCLK",
+        "kind": "io",
+        "type": "input",
+        "desc": "ساعت لچ"
+      },
+      {
+        "num": 13,
+        "n": "OE",
+        "kind": "io",
+        "type": "input",
+        "desc": "فعال‌ساز خروجی فعال‌پایین"
+      },
+      {
+        "num": 14,
+        "n": "SER",
+        "kind": "io",
+        "type": "input",
+        "desc": "ورودی سریال"
+      },
+      {
+        "num": 15,
+        "n": "QA",
+        "kind": "io",
+        "type": "output",
+        "desc": ""
+      },
+      {
+        "num": 16,
+        "n": "VCC",
+        "kind": "io",
+        "type": "power",
+        "desc": ""
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 2,
+        "max": 6,
+        "abs": 7
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "X1",
+            "type": "SR595",
+            "pins": {
+              "QB": "QB",
+              "QC": "QC",
+              "QD": "QD",
+              "QE": "QE",
+              "QF": "QF",
+              "QG": "QG",
+              "QH": "QH",
+              "GND": "GND",
+              "SQH": "SQH",
+              "SRCLR": "SRCLR",
+              "SRCLK": "SRCLK",
+              "RCLK": "RCLK",
+              "OE": "OE",
+              "SER": "SER",
+              "QA": "QA",
+              "VCC": "VCC"
+            }
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "برای افزایش خروجی‌ها با ۳ پایه‌ی میکروکنترلر (shiftOut)"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "parts",
+  "name": "قطعه‌ساز (Custom Parts)",
+  "version": "1.0.0",
+  "description": "ساخت قطعه‌ی سفارشی با JSON (زیرمدار، منبع رفتاری، منطقی، I2C) + واردکردن SPICE + تست خودکار",
+  "requires": {
+    "core": ">=1.0"
+  },
+  "engine": [
+    "engine/00-host-vars.js",
+    "engine/10-expression.js",
+    "engine/25-package.js", "engine/26-extras.js", "engine/27-spi.js", "engine/28-uart.js", "engine/20-model.js",
+    "engine/30-subckt.js",
+    "engine/40-runtime.js",
+    "engine/50-selftest.js",
+    "engine/60-spice-import.js",
+    "engine/70-docs-data.js",
+    "engine/80-wiring.js"
+  ],
+  "examples": [
+    "examples/custom-parts.js"
+  ],
+  "ui": [
+    "ui/05-package-draw.js", "ui/10-builder.js",
+    "ui/20-wiring.js"
+  ],
+  "style": [
+    "style/builder.css"
+  ],
+  "docs": [
+    "docs/PART_FORMAT.md"
+  ],
+  "hooks": [
+    "project.expand",
+    "build.component",
+    "project.export",
+    "project.import",
+    "cli.after",
+    "ui.beforeInit"
+  ],
+  "registries": [
+    "ELEMENTS: BS, CL",
+    "EXT_CHECKS: partstate",
+    "CLI_FLAGS: --part --validate-part --test-part --spice-import --part-schema --part-doc --part-templates",
+    "PLUGIN_API (VoltaLab.*Part*)"
+  ]
+}

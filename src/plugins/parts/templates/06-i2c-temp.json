@@ -1,0 +1,90 @@
+{
+  "id": "i2c-temp",
+  "name": "حسگر دمای I2C",
+  "description": "ثبات دما از ولتاژ پایه‌ی AIN (۱۰mV/°C) ساخته می‌شود؛ ثبات پیکربندی قابل نوشتن؛ ثبات هویت.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "TMP_I2C",
+    "label": "حسگر دمای I2C",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "VCC",
+        "side": "T"
+      },
+      {
+        "n": "SDA",
+        "side": "L"
+      },
+      {
+        "n": "SCL",
+        "side": "L"
+      },
+      {
+        "n": "AIN",
+        "side": "R"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "offset",
+        "label": "آفست",
+        "type": "num",
+        "default": "0",
+        "unit": "°C"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "TMP I2C",
+      "subtitle": "0x48"
+    },
+    "model": {
+      "i2c": {
+        "sda": "SDA",
+        "scl": "SCL",
+        "address": "0x48",
+        "state": {
+          "cfg": 0,
+          "writes": 0
+        },
+        "registers": [
+          {
+            "addr": "0x00",
+            "bytes": 2,
+            "name": "TEMP",
+            "value": "(V(AIN)*100+offset)*16",
+            "signed": true
+          },
+          {
+            "addr": "0x02",
+            "name": "CONFIG",
+            "store": "cfg",
+            "writable": true,
+            "value": "cfg",
+            "onWrite": [
+              "writes += 1"
+            ]
+          },
+          {
+            "addr": "0x0F",
+            "name": "ID",
+            "value": "0xA5"
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "TEMP = (°C × 16) در دو بایت big-endian؛ ID = 0xA5",
+      "notes": [
+        "برای خواندن: Wire.beginTransmission(0x48); Wire.write(0); Wire.endTransmission(); Wire.requestFrom(0x48,2);"
+      ]
+    }
+  }
+}

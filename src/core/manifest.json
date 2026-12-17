@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "engine": [
+    "engine/00-util.js", "engine/05-plugin-host.js", "engine/10-defs-base.js", "engine/11-defs-more.js", "engine/12-device-state.js", "engine/13-defs-drivers.js", "engine/15-board-profiles.js", "engine/14-defs-stm32.js",
+    "engine/20-netlist-helpers.js", "engine/21-build-model.js", "engine/22-drivers.js", "engine/23-board-limits.js", "engine/30-solver.js", "engine/31-sim.js", "engine/32-autodt.js",
+    "engine/40-cpp-transpiler.js", "engine/41-py-transpiler.js", "engine/42-mcu.js",
+    "engine/50-project.js", "engine/51-autoroute.js", "engine/52-run-tests.js", "engine/53-compat.js", "engine/55-ai-docs.js", "engine/60-analysis.js"
+  ],
+  "examples": [
+    "examples/00-header.js",
+    "examples/sketches/01-sketches.js", "examples/sketches/02-sketches.js", "examples/sketches/03-sketches.js", "examples/sketches/04-sketches.js", "examples/sketches/05-sketches.js",
+    "examples/10-example-tools.js", "examples/20-examples.js", "examples/30-example-project.js"
+  ],
+  "head": ["head/00-open.html", "head/10-style-theme.css", "head/11-style-main.css", "head/12-style-panels.css", "head/20-markup.html"],
+  "ui": [
+    "ui/00-base.js", "ui/01-utils.js", "ui/10-draw-basic.js", "ui/11-draw-comp.js", "ui/12-draw-parts.js", "ui/13-draw-parts2.js", "ui/14-draw-drivers.js", "ui/15-draw-stm32.js",
+    "ui/20-canvas.js", "ui/21-edit-history.js", "ui/22-pointer-keys.js", "ui/30-palette.js", "ui/31-inspector-tabs.js", "ui/32-scope.js",
+    "ui/33-code-editor.js", "ui/34-serial-measure.js", "ui/35-sim-control-toolbar.js", "ui/36-frame-loop.js",
+    "ui/40-datasheet.js", "ui/45-datasheet-drivers.js", "ui/46-datasheet-stm32.js", "ui/41-libs.js", "ui/42-projects.js", "ui/43-ai-api.js", "ui/44-audio.js",
+    "ui/50-analysis-controls.js", "ui/51-analysis-plot.js", "ui/60-layout.js", "ui/61-network-tab.js"
+  ],
+  "uiInit": ["ui/99-init.js"],
+  "cli": ["cli/10-main.js"],
+  "cliHeader": ["cli/00-header.js"]
+}

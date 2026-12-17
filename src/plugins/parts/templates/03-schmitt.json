@@ -1,0 +1,110 @@
+{
+  "id": "schmitt",
+  "name": "تریگر اشمیت (منطقی با آستانه‌ی آنالوگ)",
+  "description": "ورودی آنالوگ با دو آستانه‌ی بالا/پایین؛ خروجی منطقی با حافظه.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "SCHMITT",
+    "label": "تریگر اشمیت",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "IN",
+        "side": "L"
+      },
+      {
+        "n": "OUT",
+        "side": "R"
+      },
+      {
+        "n": "VCC",
+        "side": "T"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "props": [
+      {
+        "key": "vh",
+        "label": "آستانه‌ی بالا",
+        "type": "num",
+        "default": "3",
+        "unit": "V"
+      },
+      {
+        "key": "vl",
+        "label": "آستانه‌ی پایین",
+        "type": "num",
+        "default": "2",
+        "unit": "V"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "SCHMITT",
+      "subtitle": "{vl}…{vh} V"
+    },
+    "model": {
+      "logic": {
+        "vdd": "VCC",
+        "gnd": "GND",
+        "state": {
+          "s": 0
+        },
+        "on": [
+          {
+            "when": "V(IN) > vh",
+            "do": "s = 1"
+          },
+          {
+            "when": "V(IN) < vl",
+            "do": "s = 0"
+          }
+        ],
+        "outputs": {
+          "OUT": "s"
+        }
+      }
+    },
+    "tests": [
+      {
+        "name": "بالا",
+        "drive": {
+          "VCC": 5,
+          "IN": 4
+        },
+        "loads": {
+          "OUT": "100k"
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 5,
+            "tol": 0.1
+          }
+        ]
+      },
+      {
+        "name": "پایین",
+        "drive": {
+          "VCC": 5,
+          "IN": 1
+        },
+        "loads": {
+          "OUT": "100k"
+        },
+        "checks": [
+          {
+            "v": "OUT",
+            "approx": 0,
+            "tol": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

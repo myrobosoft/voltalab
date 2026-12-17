@@ -1,0 +1,94 @@
+{
+  "id": "l7805-to220",
+  "name": "L7805 (TO-220) — رگولاتور ۵ ولت",
+  "description": "رگولاتور خطی ۵V؛ پایه‌بندی TO-220 (۱ IN ، ۲ GND ، ۳ OUT)، افت ورودی ≈۲V.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "L7805_TO220",
+    "label": "L7805 رگولاتور (TO-220)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "STMicroelectronics",
+      "partNumber": "L7805CV",
+      "datasheet": "DS0258",
+      "revision": "Rev. 37",
+      "package": "TO-220"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "TO220",
+      "title": "L7805",
+      "marking": [
+        "L7805CV",
+        "ST"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "IN",
+        "type": "power",
+        "desc": "ورودی ۷٫۵ تا ۲۵V"
+      },
+      {
+        "num": 2,
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 3,
+        "n": "OUT",
+        "type": "output",
+        "desc": "خروجی ۵V تا ۱٫۵A"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "IN",
+        "min": 7.5,
+        "max": 25,
+        "abs": 35,
+        "note": "Absolute maximum 35 V"
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "X1",
+            "type": "VREG",
+            "props": {
+              "vout": "5",
+              "drop": "2"
+            },
+            "pins": {
+              "IN": "IN",
+              "OUT": "OUT",
+              "GND": "GND"
+            }
+          }
+        ]
+      }
+    },
+    "tests": [
+      {
+        "name": "۹V → ۵V",
+        "drive": {
+          "IN": 9
+        },
+        "loads": {
+          "OUT": "1k"
+        },
+        "checks": [
+          {
+            "pin": "OUT",
+            "approx": 5,
+            "tol": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

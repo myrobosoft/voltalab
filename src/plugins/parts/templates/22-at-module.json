@@ -1,0 +1,84 @@
+{
+  "id": "at-module",
+  "name": "ماژول AT (HC-05 / ESP-01 ساده)",
+  "description": "به فرمان‌های AT با CRLF پاسخ می‌دهد: AT → OK ، AT+VERSION? → نسخه ، AT+COUNT? → تعداد فرمان‌های دریافتی.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "AT_MODULE",
+    "label": "ماژول AT",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "(عمومی)",
+      "partNumber": "HC-05 (AT subset)",
+      "datasheet": "—",
+      "revision": "—",
+      "package": "Module"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "MODULE",
+      "title": "AT Module",
+      "pcb": {
+        "color": "#173f73"
+      }
+    },
+    "pins": [
+      {
+        "n": "VCC",
+        "side": "L",
+        "type": "power"
+      },
+      {
+        "n": "GND",
+        "side": "L",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "n": "TXD",
+        "side": "R",
+        "type": "output"
+      },
+      {
+        "n": "RXD",
+        "side": "R",
+        "type": "input"
+      }
+    ],
+    "model": {
+      "uart": {
+        "rx": "RXD",
+        "tx": "TXD",
+        "baud": 9600,
+        "vdd": "VCC",
+        "state": {
+          "n": 0
+        },
+        "on": [
+          {
+            "match": "AT\r\n",
+            "do": [
+              "n = n + 1"
+            ],
+            "reply": "OK\r\n"
+          },
+          {
+            "match": "AT+VERSION?\r\n",
+            "do": [
+              "n = n + 1"
+            ],
+            "reply": "+VERSION:2.0-20100601\r\nOK\r\n"
+          },
+          {
+            "match": "AT+COUNT?\r\n",
+            "do": [
+              "n = n + 1"
+            ],
+            "reply": "+COUNT:{n}\r\nOK\r\n"
+          }
+        ]
+      }
+    }
+  }
+}

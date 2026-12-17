@@ -1,0 +1,211 @@
+{
+  "id": "mcp3008-dip16",
+  "name": "MCP3008 (DIP-16) — ADC ۱۰بیتی SPI",
+  "description": "مبدل ۸کاناله‌ی ۱۰بیتی با رابط SPI (حالت ۰/۰): فریم ۳بایتی طبق دیتاشیت (بیت شروع ، SGL/DIFF ، D2..D0 ، بیت صفر ، B9..B0). با SPI سخت‌افزاری و shiftIn/shiftOut سیم‌کشی‌شده کار می‌کند.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "MCP3008_DIP16",
+    "label": "MCP3008 ADC SPI (DIP-16)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Microchip",
+      "partNumber": "MCP3008",
+      "datasheet": "MCP3004/3008 (Microchip) — جدول پایه‌ها ، Absolute Maximum Ratings ، Electrical Characteristics ؛ فریم ارتباطی (Figure 6-1) هنوز با متن دیتاشیت تأیید نشده",
+      "revision": "Rev. D",
+      "package": "PDIP-16"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "DIP16",
+      "title": "MCP3008",
+      "marking": [
+        "MCP3008-I/P"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "CH0",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 2,
+        "n": "CH1",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 3,
+        "n": "CH2",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 4,
+        "n": "CH3",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 5,
+        "n": "CH4",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 6,
+        "n": "CH5",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 7,
+        "n": "CH6",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 8,
+        "n": "CH7",
+        "kind": "io",
+        "type": "analog",
+        "desc": ""
+      },
+      {
+        "num": 9,
+        "n": "DGND",
+        "kind": "gnd",
+        "type": "power",
+        "desc": ""
+      },
+      {
+        "num": 10,
+        "n": "CS",
+        "kind": "io",
+        "type": "input",
+        "desc": "انتخاب تراشه (فعال‌پایین) / SHDN"
+      },
+      {
+        "num": 11,
+        "n": "DIN",
+        "kind": "io",
+        "type": "input",
+        "desc": "ورودی داده (MOSI)"
+      },
+      {
+        "num": 12,
+        "n": "DOUT",
+        "kind": "io",
+        "type": "output",
+        "desc": "خروجی داده (MISO)"
+      },
+      {
+        "num": 13,
+        "n": "CLK",
+        "kind": "io",
+        "type": "input",
+        "desc": "ساعت سریال"
+      },
+      {
+        "num": 14,
+        "n": "AGND",
+        "kind": "gnd",
+        "type": "power",
+        "desc": ""
+      },
+      {
+        "num": 15,
+        "n": "VREF",
+        "kind": "io",
+        "type": "analog",
+        "desc": "ولتاژ مرجع (ماکزیمم مقیاس)"
+      },
+      {
+        "num": 16,
+        "n": "VDD",
+        "kind": "io",
+        "type": "power",
+        "desc": ""
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VDD",
+        "min": 2.7,
+        "max": 5.5,
+        "abs": 7
+      },
+      {
+        "pin": "VREF",
+        "min": 0.25,
+        "max": 5.5,
+        "abs": 5.5
+      }
+    ],
+    "model": {
+      "spi": {
+        "mosi": "DIN",
+        "miso": "DOUT",
+        "sck": "CLK",
+        "cs": "CS",
+        "mode": 0,
+        "vdd": "VDD",
+        "gnd": "DGND",
+        "state": {
+          "code": 0
+        },
+        "in": [
+          {
+            "name": "start",
+            "bit": 7,
+            "len": 1
+          },
+          {
+            "name": "sgl",
+            "bit": 8,
+            "len": 1
+          },
+          {
+            "name": "ch",
+            "bit": 9,
+            "len": 3
+          }
+        ],
+        "on": [
+          {
+            "at": 12,
+            "do": [
+              "code = limit(floor(limit(if(sgl==1,if(ch==0,V(CH0),if(ch==1,V(CH1),if(ch==2,V(CH2),if(ch==3,V(CH3),if(ch==4,V(CH4),if(ch==5,V(CH5),if(ch==6,V(CH6),V(CH7)))))))),if(ch==0,V(CH0)-V(CH1),if(ch==1,V(CH1)-V(CH0),if(ch==2,V(CH2)-V(CH3),if(ch==3,V(CH3)-V(CH2),if(ch==4,V(CH4)-V(CH5),if(ch==5,V(CH5)-V(CH4),if(ch==6,V(CH6)-V(CH7),V(CH7)-V(CH6))))))))),0,V(VREF))/max(V(VREF),0.05)*1024),0,1023)"
+            ]
+          }
+        ],
+        "out": [
+          {
+            "from": 14,
+            "len": 10,
+            "value": "code"
+          }
+        ],
+        "rout": 400
+      }
+    },
+    "doc": {
+      "summary": "فریم ۲۴ کلاک: بایت۰ = 0x01 ، بایت۱ = 0x80|(کانال<<4) (تک‌سر) ، بایت۲ = 0x00 ؛ نتیجه = ((بایت۱&3)<<8)|بایت۲",
+      "notes": [
+        "حالت دیفرانسیلی (SGL=0) با جفت‌های CH0-CH1 … پشتیبانی می‌شود.",
+        "نمونه‌برداری لحظه‌ای در کلاک دوازدهم انجام می‌شود (مثل دیتاشیت).",
+        "کد خروجی = ۱۰۲۴·Vin/VREF (LSB = VREF/1024) و در ۱۰۲۳ بریده می‌شود؛ فرمول از دیتاشیت MCP3004/3008 (بخش ورودی آنالوگ) است — خلاصه‌ی ارائه‌شده آن را نداشت، پس تأیید صفحه‌ی دقیق لازم است.",
+        "خروجی دیجیتال: VOH ≥ ۴٫۱V و VOL ≤ ۰٫۴V در ±۱mA (VDD=۴٫۵V) → rout ≈ ۴۰۰Ω ؛ fCLK حداکثر ۳٫۶MHz (۵V) و ۱٫۳۵MHz (۲٫۷V) مدل نمی‌شود ؛ ورودی آنالوگ: ۱kΩ و ۲۰pF مدل نمی‌شود."
+      ]
+    }
+  }
+}

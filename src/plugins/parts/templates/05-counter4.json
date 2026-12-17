@@ -1,0 +1,109 @@
+{
+  "id": "counter4",
+  "name": "شمارنده‌ی ۴بیتی با ریست",
+  "description": "شمارنده‌ی دودویی؛ خروجی‌ها Q0..Q3.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "COUNTER4",
+    "label": "شمارنده ۴بیتی",
+    "prefix": "U",
+    "pins": [
+      {
+        "n": "CLK",
+        "side": "L"
+      },
+      {
+        "n": "RST",
+        "side": "L"
+      },
+      {
+        "n": "Q0",
+        "side": "R"
+      },
+      {
+        "n": "Q1",
+        "side": "R"
+      },
+      {
+        "n": "Q2",
+        "side": "R"
+      },
+      {
+        "n": "Q3",
+        "side": "R"
+      },
+      {
+        "n": "VCC",
+        "side": "T"
+      },
+      {
+        "n": "GND",
+        "side": "B",
+        "kind": "gnd"
+      }
+    ],
+    "symbol": {
+      "kind": "box",
+      "title": "CTR4"
+    },
+    "model": {
+      "logic": {
+        "vdd": "VCC",
+        "gnd": "GND",
+        "state": {
+          "cnt": 0
+        },
+        "on": [
+          {
+            "when": "in(RST)",
+            "do": "cnt = 0"
+          },
+          {
+            "when": "rising(CLK) && !in(RST)",
+            "do": [
+              "cnt = (cnt + 1) % 16"
+            ]
+          }
+        ],
+        "outputs": {
+          "Q0": "bit(cnt,0)",
+          "Q1": "bit(cnt,1)",
+          "Q2": "bit(cnt,2)",
+          "Q3": "bit(cnt,3)"
+        }
+      }
+    },
+    "tests": [
+      {
+        "name": "شمارش",
+        "drive": {
+          "VCC": 5,
+          "CLK": {
+            "wave": "square",
+            "amp": 2.5,
+            "offset": 2.5,
+            "freq": 1000
+          }
+        },
+        "ground": [
+          "RST"
+        ],
+        "loads": {
+          "Q0": "100k",
+          "Q1": "100k",
+          "Q2": "100k",
+          "Q3": "100k"
+        },
+        "time": 0.0065,
+        "checks": [
+          {
+            "state": "cnt",
+            "approx": 6,
+            "tol": 0.1
+          }
+        ]
+      }
+    ]
+  }
+}

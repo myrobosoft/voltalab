@@ -1,0 +1,148 @@
+{
+  "id": "max31855k-so8",
+  "name": "MAX31855K (SO-8) — تراشه با پایه‌بندی دیتاشیت",
+  "description": "خود تراشه‌ی ترموکوپل-به-دیجیتال با پایه‌های دیتاشیت (۱ GND ، ۲ T− ، ۳ T+ ، ۴ VCC ، ۵ SCK ، ۶ CS ، ۷ SO ، ۸ DNC) ؛ VCC ۳٫۰ تا ۳٫۶V (حداکثر مطلق ۴٫۰V).",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "MAX31855K_SO8",
+    "label": "MAX31855K (SO-8)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Maxim Integrated",
+      "partNumber": "MAX31855KASA+",
+      "datasheet": "MAX31855 (Maxim 19-5793, Rev 2, 2/12) — Table 1–5 ، Figure 1–2 ، Detailed Description ص ۸–۱۰ ؛ Absolute Maximum Ratings ص ۲ ؛ Serial-Interface Timing ص ۴",
+      "revision": "Rev 2 (2/12) — PDF ارائه‌شده توسط کاربر",
+      "package": "SO-8"
+    },
+    "props": [
+      {
+        "key": "tamb",
+        "label": "دمای داخلی (سرد-نقطه)",
+        "type": "num",
+        "default": "25"
+      },
+      {
+        "key": "sens",
+        "label": "حساسیت ترموکوپل (µV/°C) — K 41.276 ، J 57.953 ، N 36.256 ، T 52.18 ، E 76.373 ، S 9.587 ، R 10.506",
+        "type": "num",
+        "default": "41.276"
+      }
+    ],
+    "symbol": {
+      "kind": "package",
+      "package": "SOIC8",
+      "title": "MAX31855K",
+      "marking": [
+        "MAX31855K"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 2,
+        "n": "T-",
+        "type": "analog",
+        "desc": "ورودی ترموکوپل — به GND وصل نشود"
+      },
+      {
+        "num": 3,
+        "n": "T+",
+        "type": "analog"
+      },
+      {
+        "num": 4,
+        "n": "VCC",
+        "type": "power",
+        "desc": "۳٫۰–۳٫۶V"
+      },
+      {
+        "num": 5,
+        "n": "SCK",
+        "type": "input"
+      },
+      {
+        "num": 6,
+        "n": "CS",
+        "type": "input",
+        "desc": "فعال‌پایین"
+      },
+      {
+        "num": 7,
+        "n": "SO",
+        "type": "output"
+      },
+      {
+        "num": 8,
+        "n": "DNC",
+        "kind": "nc",
+        "type": "nc",
+        "desc": "وصل نشود"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 3.0,
+        "max": 3.6,
+        "abs": 4.0,
+        "note": "Absolute Maximum Ratings: VCC −0.3…+4.0 V"
+      }
+    ],
+    "model": {
+      "spi": {
+        "sck": "SCK",
+        "cs": "CS",
+        "miso": "SO",
+        "mode": 0,
+        "vdd": "VCC",
+        "gnd": "GND",
+        "state": {
+          "hi": 0,
+          "lo": 0,
+          "tcv": 0,
+          "open": 0,
+          "scv": 0,
+          "scg": 0,
+          "fault": 0
+        },
+        "begin": [
+          "tcv = V(T+,T-)/(sens*1u) + tamb",
+          "open = if(conn(T+) && conn(T-), 0, 1)",
+          "scv = if(same(T+,VCC) || same(T-,VCC), 1, 0)",
+          "scg = if(same(T+,GND) || same(T-,GND), 1, 0)",
+          "fault = if(open + scv + scg > 0, 1, 0)",
+          "hi = if(open, 8191 * 4, mod(round(tcv * 4) + 16384, 16384) * 4) + fault",
+          "lo = mod(round(tamb / 0.0625) + 4096, 4096) * 16 + scv * 4 + scg * 2 + open"
+        ],
+        "out": [
+          {
+            "from": 0,
+            "len": 16,
+            "value": "hi"
+          },
+          {
+            "from": 16,
+            "len": 16,
+            "value": "lo"
+          }
+        ],
+        "rout": 250
+      }
+    },
+    "doc": {
+      "summary": "۳۲ کلاک خواندن: D31..D18 دمای ترموکوپل (جبران‌شده با اتصال سرد: T = V/41.276µV + T_محیط) ، D16 خطا ، D15..D4 دمای داخلی",
+      "notes": [
+        "فریم ۳۲بیتی (دیتاشیت Table 2–5): D[31:18] دمای ترموکوپل ۱۴بیتی (LSB ۰٫۲۵°C) ، D17 رزرو ، D16 خطا ، D[15:4] دمای داخلی ۱۲بیتی (LSB ۰٫۰۶۲۵°C) ، D3 رزرو ، D2 SCV ، D1 SCG ، D0 OC",
+        "دمای ترموکوپل = V/۴۱٫۲۷۶µV + T_داخلی (جبران اتصال سرد) ؛ ترموکوپل باید شناور باشد — اتصال T− یا T+ به GND بیت SCG و به VCC بیت SCV و ناوصل‌بودن بیت OC را می‌زند و D16=1 می‌شود",
+        "اگر T+ و T− وصل نباشند: D31=0 و D[30:18]=۱ (۲۰۴۷٫۷۵°C) + خطای باز",
+        "زمان تبدیل ۷۰ تا ۱۰۰ms ؛ تا ۲۰۰ms بعد از روشن‌شدن نتیجه‌ی اول معتبر نیست (tCONV_PU) — مدل نمی‌شود ؛ فاصله‌ی CS ≥ ۲۰۰ns ؛ fSCL ≤ ۵MHz ؛ VOH ≥ VCC−۰٫۴V و VOL ≤ ۰٫۴V در ±۱٫۶mA → rout ≈ ۲۵۰Ω"
+      ]
+    }
+  }
+}

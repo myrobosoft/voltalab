@@ -1,0 +1,212 @@
+{
+  "id": "esp32c3-supermini",
+  "name": "ESP32-C3 SuperMini — برد سفارشی با کد",
+  "description": "بردی که خودتان تعریف می‌کنید و کد روی آن اجرا می‌شود: خانواده‌ی esp32 ، LED روی GPIO8 (فعال‌پایین) ، I2C روی 8/9 ، UART روی 20/21 ؛ زبان‌های C++ و MicroPython و JS.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "ESP32C3_SUPERMINI",
+    "label": "ESP32-C3 SuperMini",
+    "prefix": "U",
+    "group": "mcu",
+    "source": {
+      "manufacturer": "Espressif / تولیدکنندگان ماژول",
+      "partNumber": "ESP32-C3 SuperMini",
+      "datasheet": "ESP32-C3 Datasheet v1.4",
+      "revision": "v1.4",
+      "package": "Module 22.5×18 mm"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "MODULE",
+      "title": "ESP32-C3 SuperMini",
+      "pcb": {
+        "color": "#173f73",
+        "silk": [
+          "USB-C",
+          "RST  BOOT"
+        ]
+      },
+      "decor": [
+        {
+          "t": "rect",
+          "x": -1.6,
+          "y": -2.4,
+          "w": 3.2,
+          "h": 3.2,
+          "fill": "#2b2f38",
+          "stroke": "#9aa4b4",
+          "lw": 1,
+          "r": 0.15
+        },
+        {
+          "t": "text",
+          "x": 0,
+          "y": -0.8,
+          "s": "ESP32-C3",
+          "size": 7,
+          "fill": "#dde3ee"
+        },
+        {
+          "t": "rect",
+          "x": -1.1,
+          "y": 3.1,
+          "w": 2.2,
+          "h": 0.9,
+          "fill": "#cfd4dc",
+          "stroke": "#6b727c",
+          "lw": 1,
+          "r": 0.2
+        }
+      ]
+    },
+    "pins": [
+      {
+        "n": "5V",
+        "side": "L",
+        "kind": "v5"
+      },
+      {
+        "n": "GND",
+        "side": "L",
+        "kind": "gnd"
+      },
+      {
+        "n": "3V3",
+        "side": "L",
+        "kind": "v33"
+      },
+      {
+        "n": "GPIO4",
+        "side": "L",
+        "gpio": 4
+      },
+      {
+        "n": "GPIO3",
+        "side": "L",
+        "gpio": 3
+      },
+      {
+        "n": "GPIO2",
+        "side": "L",
+        "gpio": 2
+      },
+      {
+        "n": "GPIO1",
+        "side": "L",
+        "gpio": 1
+      },
+      {
+        "n": "GPIO0",
+        "side": "L",
+        "gpio": 0
+      },
+      {
+        "n": "GPIO5",
+        "side": "R",
+        "gpio": 5
+      },
+      {
+        "n": "GPIO6",
+        "side": "R",
+        "gpio": 6
+      },
+      {
+        "n": "GPIO7",
+        "side": "R",
+        "gpio": 7
+      },
+      {
+        "n": "GPIO8",
+        "side": "R",
+        "gpio": 8
+      },
+      {
+        "n": "GPIO9",
+        "side": "R",
+        "gpio": 9
+      },
+      {
+        "n": "GPIO10",
+        "side": "R",
+        "gpio": 10
+      },
+      {
+        "n": "GPIO20",
+        "side": "R",
+        "gpio": 20
+      },
+      {
+        "n": "GPIO21",
+        "side": "R",
+        "gpio": 21
+      }
+    ],
+    "model": {
+      "mcu": {
+        "family": "esp32",
+        "vcc": 3.3,
+        "adcBits": 12,
+        "led": {
+          "pin": "GPIO8",
+          "activeLow": true
+        },
+        "i2c": {
+          "sda": "GPIO8",
+          "scl": "GPIO9"
+        },
+        "spi": {
+          "mosi": "GPIO6",
+          "miso": "GPIO5",
+          "sck": "GPIO4"
+        },
+        "uarts": [
+          {
+            "name": "Serial1",
+            "tx": "GPIO21",
+            "rx": "GPIO20",
+            "baud": 115200
+          }
+        ],
+        "names": {
+          "A0": "GPIO0",
+          "A1": "GPIO1",
+          "A2": "GPIO2",
+          "A3": "GPIO3",
+          "A4": "GPIO4"
+        },
+        "langs": [
+          "cpp",
+          "py",
+          "js"
+        ]
+      }
+    },
+    "doc": {
+      "summary": "برد کوچک RISC-V با WiFi/BLE؛ ADC روی GPIO0..4",
+      "notes": [
+        "LED آبی روی GPIO8 فعال‌پایین است (LOW = روشن)."
+      ]
+    },
+    "tests": [
+      {
+        "name": "کد اجرا می‌شود",
+        "props": {
+          "code": "void setup(){ Serial.begin(115200); Serial.println(\"c3 ok\"); pinMode(LED_BUILTIN, OUTPUT); digitalWrite(LED_BUILTIN, LOW); } void loop(){}"
+        },
+        "time": 0.3,
+        "checks": [
+          {
+            "serial": "c3 ok"
+          },
+          {
+            "t": 0.2,
+            "pin": "GPIO8",
+            "approx": 0,
+            "tol": 0.3
+          }
+        ]
+      }
+    ]
+  }
+}

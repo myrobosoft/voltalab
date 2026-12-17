@@ -1,0 +1,10 @@
+const V = require('../../../../tests/lib.js'), { check, summary } = V, A = V.PLUGIN_API;
+const T = id => JSON.parse(JSON.stringify(A.partTemplates().find(t => t.id === id).part)); A.registerPart(T('atmega328p-dip28'));
+const code = 'void setup(){ Serial.begin(9600); Serial.println("hello"); pinMode(13,OUTPUT); digitalWrite(13,HIGH);} void loop(){}';
+const build = vcc => { const B = V.makeBuilder(); B.add('ATMEGA328P_DIP28', 20, 12, 0, { code }); B.add('GND', 20, 34); B.L('U1.GND', 'GND1.GND'); B.L('U1.GND2', 'GND1.GND'); if (vcc !== null) { B.add('V', 4, 10, 0, { value: String(vcc) }); B.add('GND', 4, 16); B.L('V1.+', 'U1.VCC'); B.L('V1.−', 'GND2.GND'); } B.add('R', 40, 12, 0, { value: '10k' }); B.L('U1.PB5', 'R1.1'); B.L('R1.2', 'GND1.GND'); return B; };
+const run = vcc => V.runProject(build(vcc).S, { time: .4, checks: [{ t: .3, v: 'U1.PB5' }] });
+let r = run(5); check('powered (5 V): firmware runs and drives PB5', /hello/.test(r.serial.U1 || '') && r.checks[0].got > 4.5, [r.errors, r.serial, r.checks]);
+r = run(0.9); check('supply 0.9 V (< 1.8 V): MCU is off — silent, pins high-Z, note emitted', !(r.serial.U1 || '').includes('hello') && r.checks[0].got < 0.1 && r.warnings.some(w => /تغذیه/.test(w)), [r.serial, r.checks, r.warnings]);
+r = run(null); check('supply pin unconnected: MCU is off', !(r.serial.U1 || '').includes('hello'), r.serial);
+check('supply field validated', !A.validatePart(Object.assign(T('atmega328p-dip28'), { model: { mcu: Object.assign(T('atmega328p-dip28').model.mcu, { supply: { pin: 'NOPE' } }) } })).ok);
+summary('plugin parts / MCU power gating');

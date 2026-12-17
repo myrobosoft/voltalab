@@ -1,0 +1,98 @@
+{
+  "id": "pn2222a-to92",
+  "name": "PN2222A (TO-92) — ترانزیستور NPN",
+  "description": "NPN عمومی؛ پایه‌بندی TO-92 دیتاشیت onsemi: ۱ امیتر ، ۲ بیس ، ۳ کلکتور (برعکس BC547!).",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "PN2222A_TO92",
+    "label": "PN2222A (TO-92)",
+    "prefix": "Q",
+    "source": {
+      "manufacturer": "onsemi",
+      "partNumber": "PN2222A",
+      "datasheet": "PN2222A/D",
+      "revision": "Rev. 7",
+      "package": "TO-92 (TO-226)"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "TO92",
+      "title": "2222A",
+      "marking": [
+        "PN",
+        "2222A"
+      ]
+    },
+    "props": [
+      {
+        "key": "beta",
+        "label": "بهره β (hFE)",
+        "type": "num",
+        "default": "150"
+      }
+    ],
+    "pins": [
+      {
+        "num": 1,
+        "n": "E",
+        "type": "passive",
+        "desc": "امیتر"
+      },
+      {
+        "num": 2,
+        "n": "B",
+        "type": "input",
+        "desc": "بیس"
+      },
+      {
+        "num": 3,
+        "n": "C",
+        "type": "passive",
+        "desc": "کلکتور"
+      }
+    ],
+    "ratings": [
+      {
+        "between": [
+          "C",
+          "E"
+        ],
+        "abs": [
+          -0.5,
+          40
+        ],
+        "note": "VCEO = 40 V"
+      },
+      {
+        "between": [
+          "B",
+          "E"
+        ],
+        "abs": [
+          -6,
+          6
+        ],
+        "note": "VEBO = 6 V"
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "Q1",
+            "type": "NPN",
+            "props": {
+              "beta": "{beta}"
+            },
+            "pins": {
+              "B": "B",
+              "C": "C",
+              "E": "E"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

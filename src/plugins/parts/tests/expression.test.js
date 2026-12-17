@@ -1,0 +1,14 @@
+const V = require('../../../../tests/lib.js'), { check, summary } = V, X = V.PLUGIN_API.internals;
+const run = (src, vars, P) => { const r = X.exprCompile(src, { vars: new Set(vars || []), pins: null }); return r.ok ? r.fn({ P: P || {}, S: {}, V: () => 0 }) : 'ERR:' + r.error; };
+check('arith+clamp+cond+table', run('clamp(2*x+1,-3,3)+(x>1?10:0)+table(x,"0:0,2:10")', ['x'], { x: 2 }) === 23);
+check('SI suffixes', Math.abs(run('10k+4.7u*1e6+2meg/1e6') - 10006.7) < 1e-9);
+check('power is right-assoc, unary below ^', run('-2^2') === -4 && run('2^3^2') === 512);
+check('div by zero is 0', run('1/0') === 0);
+check('hex', run('0xFF') === 255);
+check('unknown var rejected', /ناشناخته/.test(run('foo+1')));
+check('bad arity rejected', /آرگومان/.test(run('sin(1,2)')));
+check('unknown pin rejected', /ناشناخته/.test(String(X.exprCompile('V(NOPE)', { vars: new Set(), pins: new Set(['IN']) }).error)));
+check('string only in table', /table/.test(String(X.exprCompile('"a"+1', {}).error)));
+const st = X.stmtCompile('mem[1] += 3', { state: { mem: [0, 0, 0] } }); const S = { mem: [0, 0, 0] }; st.fn({ S, P: {}, V: () => 0 }); check('array statement', S.mem[1] === 3);
+check('stmt needs declared state', !X.stmtCompile('zz = 1', { state: {} }).ok);
+summary('plugin parts / expression');

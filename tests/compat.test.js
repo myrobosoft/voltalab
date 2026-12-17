@@ -1,0 +1,22 @@
+// Code-vs-real-board compatibility analyzer: must catch real problems and stay quiet on valid code.
+const V = require('./lib.js'), { check, summary } = V;
+const find = (type, code, re, level) => V.analyzeCompat(code, 'cpp', type).some(f => re.test(f.msg) && (!level || f.level === level));
+const none = (type, code) => V.analyzeCompat(code, 'cpp', type).filter(f => f.level !== 'info').length === 0;
+check('WiFi on Uno is an error', find('UNO', '#include <WiFi.h>\nvoid setup(){ WiFi.begin("a","b"); } void loop(){}', /WiFi/, 'error'));
+check('FreeRTOS / ledc on Uno are errors', find('UNO', 'void setup(){ ledcSetup(0,5000,8); xTaskCreate(t,"t",100,0,1,0);} void loop(){}', /ledcSetup|xTaskCreate/, 'error'));
+check('Serial1 on Uno is an error, on Mega is fine', find('UNO', 'void setup(){ Serial1.begin(9600);} void loop(){}', /Serial1/, 'error') && none('MEGA', 'void setup(){ Serial1.begin(9600);} void loop(){}'));
+check('AVR registers on ESP32 are errors', find('ESP32', 'void setup(){ DDRB |= 1; _delay_ms(5);} void loop(){}', /DDRB|_delay_ms/, 'error'));
+check('pin number that does not exist on the board', find('UNO', 'void setup(){ pinMode(40, OUTPUT);} void loop(){}', /پایه‌ی 40/, 'error'));
+check('analogWrite on a non-PWM Uno pin warns, on a PWM pin does not', find('UNO', 'void setup(){} void loop(){ analogWrite(4,100);}', /PWM/, 'warn') && none('UNO', 'void setup(){} void loop(){ analogWrite(5,100);}'));
+check('ESP32 flash pins GPIO6..11 and input-only GPIO34..39', find('ESP32', 'void setup(){ pinMode(7, OUTPUT);} void loop(){}', /فلش/, 'error') && find('ESP32', 'void setup(){ pinMode(35, OUTPUT);} void loop(){}', /فقط ورودی/, 'error'));
+check('ESP32 ADC2 pin with WiFi warns', find('ESP32', 'void setup(){ WiFi.begin("a","b"); } void loop(){ int v = analogRead(25); }', /ADC2/, 'warn'));
+check('int = millis() overflow on AVR (not on ESP32)', find('UNO', 'void setup(){} void loop(){ int t = millis(); }', /سرریز/, 'warn') && none('ESP32', 'void setup(){} void loop(){ int t = millis(); }'));
+check('RAM estimate: 3 KB array on Uno is an error, on Mega fine', find('UNO', 'char buf[3000];\nvoid setup(){} void loop(){}', /RAM/, 'error') && none('MEGA', 'char buf[3000];\nvoid setup(){} void loop(){}'));
+check('delay() inside an ISR is an error', find('UNO', 'void isr(){ delay(10); }\nvoid setup(){ attachInterrupt(digitalPinToInterrupt(2), isr, FALLING);} void loop(){}', /ISR/, 'error'));
+check('missing Serial.begin warns', find('UNO', 'void setup(){} void loop(){ Serial.println("x"); }', /Serial\.begin/, 'warn'));
+check('map(analogRead,0,1023) on a 12-bit board warns', find('ESP32', 'void setup(){} void loop(){ int v = map(analogRead(34),0,1023,0,255); }', /۴۰۹۵|4095/, 'warn'));
+check('valid Arduino sketches are not flagged (all built-in examples)', V.EXAMPLES.every(ex => V.compatReport(ex.build()).every(r => r.findings.filter(f => f.level !== 'info').length === 0)), V.EXAMPLES.filter(ex => V.compatReport(ex.build()).some(r => r.findings.some(f => f.level !== 'info'))).map(e => e.id));
+check('findings carry line numbers', V.analyzeCompat('void setup(){}\nvoid loop(){ pinMode(40,OUTPUT); }', 'cpp', 'UNO')[0].line === 2);
+check('compat findings appear in run().warnings and run().compat', (() => { const B = V.makeBuilder(); B.add('UNO', 14, 16, 0, { code: 'void setup(){ pinMode(4,OUTPUT);} void loop(){ analogWrite(4,100); delay(10);}' }); const r = V.runProject(B.S, { time: .05 }); return r.warnings.some(w => /🔧 UNO1 \(خط 1\).*PWM/.test(w)) && r.compat[0].findings.length >= 1; })());
+check('by-value lambda capture and templates get a semantic-difference warning', find('UNO', 'void setup(){ int n=1; auto f=[=](){ return n; }; } void loop(){}', /capture/, 'warn') && find('UNO', 'template <typename T> T f(T x){ return x; } void setup(){} void loop(){}', /template/, 'warn') && none('UNO', 'void setup(){ int n=1; auto f=[&](){ return n; }; } void loop(){}'));
+summary('compat analyzer');

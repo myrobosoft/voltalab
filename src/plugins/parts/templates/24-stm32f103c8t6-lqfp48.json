@@ -1,0 +1,478 @@
+{
+  "id": "stm32f103c8t6-lqfp48",
+  "name": "STM32F103C8T6 (LQFP-48) — MCU از روی دیتاشیت",
+  "description": "تراشه‌ی Blue Pill به‌صورت LQFP-48 با جدول پایه‌ی رسمی DS5319 (جدول ۵) و حدود جدول ۶–۷: پایه‌های FT (مقاوم به ۵V) ، PC13–15 فقط ۳mA ؛ کد Arduino/HAL/MicroPython روی آن اجرا می‌شود.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "STM32F103C8T6_LQFP48",
+    "label": "STM32F103C8T6 (LQFP-48)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "STMicroelectronics",
+      "partNumber": "STM32F103C8T6",
+      "datasheet": "DS5319 (STM32F103x8/xB) — Table 5 pin definitions p.28–33 ، Table 6–7 p.37",
+      "revision": "(PDF ارائه‌شده توسط کاربر)",
+      "package": "LQFP48 7×7"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "LQFP48",
+      "title": "STM32F103C8",
+      "marking": [
+        "STM32F103",
+        "C8T6"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "VBAT",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 2,
+        "n": "PC13",
+        "gpio": 45,
+        "type": "bidir"
+      },
+      {
+        "num": 3,
+        "n": "PC14",
+        "gpio": 46,
+        "type": "bidir"
+      },
+      {
+        "num": 4,
+        "n": "PC15",
+        "gpio": 47,
+        "type": "bidir"
+      },
+      {
+        "num": 5,
+        "n": "PD0",
+        "gpio": 48,
+        "type": "bidir",
+        "alt": [
+          "OSC_IN"
+        ]
+      },
+      {
+        "num": 6,
+        "n": "PD1",
+        "gpio": 49,
+        "type": "bidir",
+        "alt": [
+          "OSC_OUT"
+        ]
+      },
+      {
+        "num": 7,
+        "n": "NRST",
+        "gpio": false,
+        "type": "input"
+      },
+      {
+        "num": 8,
+        "n": "VSSA",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 9,
+        "n": "VDDA",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 10,
+        "n": "PA0",
+        "gpio": 0,
+        "type": "bidir"
+      },
+      {
+        "num": 11,
+        "n": "PA1",
+        "gpio": 1,
+        "type": "bidir"
+      },
+      {
+        "num": 12,
+        "n": "PA2",
+        "gpio": 2,
+        "type": "bidir"
+      },
+      {
+        "num": 13,
+        "n": "PA3",
+        "gpio": 3,
+        "type": "bidir"
+      },
+      {
+        "num": 14,
+        "n": "PA4",
+        "gpio": 4,
+        "type": "bidir"
+      },
+      {
+        "num": 15,
+        "n": "PA5",
+        "gpio": 5,
+        "type": "bidir"
+      },
+      {
+        "num": 16,
+        "n": "PA6",
+        "gpio": 6,
+        "type": "bidir"
+      },
+      {
+        "num": 17,
+        "n": "PA7",
+        "gpio": 7,
+        "type": "bidir"
+      },
+      {
+        "num": 18,
+        "n": "PB0",
+        "gpio": 16,
+        "type": "bidir"
+      },
+      {
+        "num": 19,
+        "n": "PB1",
+        "gpio": 17,
+        "type": "bidir"
+      },
+      {
+        "num": 20,
+        "n": "PB2",
+        "gpio": 18,
+        "type": "bidir"
+      },
+      {
+        "num": 21,
+        "n": "PB10",
+        "gpio": 26,
+        "type": "bidir"
+      },
+      {
+        "num": 22,
+        "n": "PB11",
+        "gpio": 27,
+        "type": "bidir"
+      },
+      {
+        "num": 23,
+        "n": "VSS",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 24,
+        "n": "VDD",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 25,
+        "n": "PB12",
+        "gpio": 28,
+        "type": "bidir"
+      },
+      {
+        "num": 26,
+        "n": "PB13",
+        "gpio": 29,
+        "type": "bidir"
+      },
+      {
+        "num": 27,
+        "n": "PB14",
+        "gpio": 30,
+        "type": "bidir"
+      },
+      {
+        "num": 28,
+        "n": "PB15",
+        "gpio": 31,
+        "type": "bidir"
+      },
+      {
+        "num": 29,
+        "n": "PA8",
+        "gpio": 8,
+        "type": "bidir"
+      },
+      {
+        "num": 30,
+        "n": "PA9",
+        "gpio": 9,
+        "type": "bidir"
+      },
+      {
+        "num": 31,
+        "n": "PA10",
+        "gpio": 10,
+        "type": "bidir"
+      },
+      {
+        "num": 32,
+        "n": "PA11",
+        "gpio": 11,
+        "type": "bidir"
+      },
+      {
+        "num": 33,
+        "n": "PA12",
+        "gpio": 12,
+        "type": "bidir"
+      },
+      {
+        "num": 34,
+        "n": "PA13",
+        "gpio": 13,
+        "type": "bidir"
+      },
+      {
+        "num": 35,
+        "n": "VSS2",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 36,
+        "n": "VDD2",
+        "kind": "pwr",
+        "type": "power"
+      },
+      {
+        "num": 37,
+        "n": "PA14",
+        "gpio": 14,
+        "type": "bidir"
+      },
+      {
+        "num": 38,
+        "n": "PA15",
+        "gpio": 15,
+        "type": "bidir"
+      },
+      {
+        "num": 39,
+        "n": "PB3",
+        "gpio": 19,
+        "type": "bidir"
+      },
+      {
+        "num": 40,
+        "n": "PB4",
+        "gpio": 20,
+        "type": "bidir"
+      },
+      {
+        "num": 41,
+        "n": "PB5",
+        "gpio": 21,
+        "type": "bidir"
+      },
+      {
+        "num": 42,
+        "n": "PB6",
+        "gpio": 22,
+        "type": "bidir"
+      },
+      {
+        "num": 43,
+        "n": "PB7",
+        "gpio": 23,
+        "type": "bidir"
+      },
+      {
+        "num": 44,
+        "n": "BOOT0",
+        "gpio": false,
+        "type": "input"
+      },
+      {
+        "num": 45,
+        "n": "PB8",
+        "gpio": 24,
+        "type": "bidir"
+      },
+      {
+        "num": 46,
+        "n": "PB9",
+        "gpio": 25,
+        "type": "bidir"
+      },
+      {
+        "num": 47,
+        "n": "VSS3",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "num": 48,
+        "n": "VDD3",
+        "kind": "pwr",
+        "type": "power"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VDD",
+        "min": 2.0,
+        "max": 3.6,
+        "abs": 4.0,
+        "note": "DS5319 جدول ۶: VDD−VSS ≤ ۴٫۰V"
+      },
+      {
+        "pin": "VDDA",
+        "min": 2.0,
+        "max": 3.6,
+        "abs": 4.0
+      }
+    ],
+    "model": {
+      "mcu": {
+        "family": "stm32",
+        "vcc": 3.3,
+        "adcBits": 12,
+        "hal": true,
+        "pwm": [
+          "PA0",
+          "PA1",
+          "PA2",
+          "PA3",
+          "PA6",
+          "PA7",
+          "PA8",
+          "PA9",
+          "PA10",
+          "PB0",
+          "PB1",
+          "PB6",
+          "PB7",
+          "PB8",
+          "PB9"
+        ],
+        "i2c": {
+          "sda": "PB7",
+          "scl": "PB6"
+        },
+        "spi": {
+          "mosi": "PA7",
+          "miso": "PA6",
+          "sck": "PA5"
+        },
+        "uarts": [
+          {
+            "name": "Serial1",
+            "tx": "PA9",
+            "rx": "PA10",
+            "baud": 115200
+          },
+          {
+            "name": "Serial2",
+            "tx": "PA2",
+            "rx": "PA3",
+            "baud": 115200
+          },
+          {
+            "name": "Serial3",
+            "tx": "PB10",
+            "rx": "PB11",
+            "baud": 115200
+          }
+        ],
+        "supply": {
+          "pin": "VDD",
+          "min": 2.0
+        },
+        "langs": [
+          "cpp",
+          "py",
+          "js"
+        ],
+        "limits": {
+          "vmax": 4.0,
+          "vmin": -0.5,
+          "vmaxFt": 5.5,
+          "ft": [
+            "PB2",
+            "PB10",
+            "PB11",
+            "PB12",
+            "PB13",
+            "PB14",
+            "PB15",
+            "PA8",
+            "PA9",
+            "PA10",
+            "PA11",
+            "PA12",
+            "PA13",
+            "PA14",
+            "PA15",
+            "PB3",
+            "PB4",
+            "PB6",
+            "PB7",
+            "PB8",
+            "PB9"
+          ],
+          "iRec": 0.008,
+          "iAbs": 0.025,
+          "iTotalAbs": 0.15,
+          "pins": {
+            "PC13": {
+              "iRec": 0.003,
+              "iAbs": 0.003
+            },
+            "PC14": {
+              "iRec": 0.003,
+              "iAbs": 0.003
+            },
+            "PC15": {
+              "iRec": 0.003,
+              "iAbs": 0.003
+            }
+          },
+          "verified": true,
+          "src": "STM32F103x8 DS5319 جدول ۵–۷"
+        }
+      }
+    },
+    "doc": {
+      "summary": "LQFP-48: پایه ۱ VBAT ، ۲ PC13 ، ۳ PC14 ، ۴ PC15 ، ۵/۶ OSC_IN/OSC_OUT (PD0/PD1) ، ۷ NRST ؛ تغذیه‌ی چند VDD/VSS را به منبع ۳٫۳V وصل کنید.",
+      "notes": [
+        "PC13–PC15 از کلید تغذیه عبور می‌کنند: حداکثر ۳mA و ≤۲MHz (یادداشت ۵ جدول ۵)",
+        "PB5 مقاوم به ۵V نیست (FT ندارد)"
+      ]
+    },
+    "tests": [
+      {
+        "name": "HAL: PA0 را روشن می‌کند",
+        "drive": {
+          "VDD": 3.3,
+          "VDDA": 3.3,
+          "VBAT": 3.3
+        },
+        "props": {
+          "code": "int main(void){ HAL_Init(); GPIO_InitTypeDef g = {0}; __HAL_RCC_GPIOA_CLK_ENABLE(); g.Pin = GPIO_PIN_0; g.Mode = GPIO_MODE_OUTPUT_PP; HAL_GPIO_Init(GPIOA, &g); HAL_GPIO_WritePin(GPIOA, GPIO_PIN_0, GPIO_PIN_SET); while(1){ HAL_Delay(10); } }"
+        },
+        "time": 0.1,
+        "checks": [
+          {
+            "t": 0.05,
+            "pin": "PA0",
+            "approx": 3.3,
+            "tol": 0.2
+          }
+        ]
+      }
+    ]
+  }
+}

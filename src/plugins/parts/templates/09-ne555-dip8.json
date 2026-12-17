@@ -1,0 +1,135 @@
+{
+  "id": "ne555-dip8",
+  "name": "NE555 (DIP-8) — با شماره‌ی پایه‌ی دیتاشیت",
+  "description": "تایمر ۵۵۵ در پکیج DIP-8 با پایه‌بندی واقعی (۱ GND … ۸ VCC)؛ مدل = المان T555 داخلی.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "NE555_DIP8",
+    "label": "NE555 تایمر (DIP-8)",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Texas Instruments",
+      "partNumber": "NE555",
+      "datasheet": "SLFS022I",
+      "revision": "Rev. I",
+      "package": "PDIP-8 (P)"
+    },
+    "symbol": {
+      "kind": "package",
+      "package": "DIP8",
+      "title": "NE555",
+      "marking": [
+        "NE555P",
+        "TI 2145"
+      ]
+    },
+    "pins": [
+      {
+        "num": 1,
+        "n": "GND",
+        "kind": "gnd",
+        "type": "power",
+        "desc": "زمین"
+      },
+      {
+        "num": 2,
+        "n": "TRIG",
+        "type": "input",
+        "desc": "ماشه: زیر ۱/۳VCC خروجی را بالا می‌برد"
+      },
+      {
+        "num": 3,
+        "n": "OUT",
+        "type": "output",
+        "desc": "خروجی"
+      },
+      {
+        "num": 4,
+        "n": "RESET",
+        "type": "input",
+        "desc": "ریست فعال‌پایین (به VCC وصل کنید)"
+      },
+      {
+        "num": 5,
+        "n": "CTRL",
+        "type": "analog",
+        "desc": "ولتاژ کنترل (معمولاً با خازن 10nF به GND)"
+      },
+      {
+        "num": 6,
+        "n": "THR",
+        "type": "input",
+        "desc": "آستانه: بالای ۲/۳VCC خروجی را پایین می‌آورد"
+      },
+      {
+        "num": 7,
+        "n": "DIS",
+        "type": "open-drain",
+        "desc": "تخلیه‌ی خازن زمان‌بندی"
+      },
+      {
+        "num": 8,
+        "n": "VCC",
+        "type": "power",
+        "desc": "تغذیه ۴٫۵ تا ۱۶V"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 4.5,
+        "max": 16,
+        "abs": 18,
+        "note": "دیتاشیت: Absolute Maximum Ratings"
+      }
+    ],
+    "model": {
+      "subckt": {
+        "components": [
+          {
+            "ref": "X1",
+            "type": "T555",
+            "pins": {
+              "GND": "GND",
+              "TRIG": "TRIG",
+              "OUT": "OUT",
+              "RST": "RESET",
+              "VCC": "VCC",
+              "DIS": "DIS",
+              "THR": "THR",
+              "CTRL": "CTRL"
+            }
+          }
+        ]
+      }
+    },
+    "doc": {
+      "summary": "تایمر دقیق؛ مدل‌های astable/monostable را با R و C بیرونی بسازید",
+      "notes": [
+        "مثال astable: R1 بین VCC و DIS ، R2 بین DIS و THR ، THR و TRIG به‌هم وصل ، C از THR به GND ؛ f ≈ 1.44/((R1+2R2)C)"
+      ]
+    },
+    "tests": [
+      {
+        "name": "TRIG پایین → خروجی بالا",
+        "drive": {
+          "VCC": 5,
+          "TRIG": 0,
+          "RESET": 5,
+          "THR": 0
+        },
+        "loads": {
+          "OUT": "10k"
+        },
+        "time": 0.01,
+        "checks": [
+          {
+            "pin": "OUT",
+            "min": 3
+          }
+        ]
+      }
+    ]
+  }
+}

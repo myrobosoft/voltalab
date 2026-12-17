@@ -1,0 +1,165 @@
+{
+  "id": "max31855-module",
+  "name": "MAX31855 — ماژول ترموکوپل نوع K (SPI)",
+  "description": "مبدل ترموکوپل به دیجیتال: فریم ۳۲بیتی فقط‌خواندنی (دمای ترموکوپل ۱۴بیت با LSB=۰٫۲۵°C ، بیت خطا ، دمای داخلی ۱۲بیت با LSB=۰٫۰۶۲۵°C). ولتاژ ترموکوپل ۴۱٫۲۷۶ µV بر °C.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "MAX31855_MODULE",
+    "label": "MAX31855 ترموکوپل",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Analog Devices (Maxim)",
+      "partNumber": "MAX31855",
+      "datasheet": "MAX31855 (Maxim 19-5793, Rev 2, 2/12) — Table 1–5 ، Figure 1–2 ، Detailed Description ص ۸–۱۰ ؛ Absolute Maximum Ratings ص ۲ ؛ Serial-Interface Timing ص ۴",
+      "revision": "Rev 2 (2/12) — PDF ارائه‌شده توسط کاربر",
+      "package": "Breakout module"
+    },
+    "props": [
+      {
+        "key": "tamb",
+        "label": "دمای داخلی (سرد-نقطه)",
+        "type": "num",
+        "default": "25"
+      },
+      {
+        "key": "sens",
+        "label": "حساسیت ترموکوپل (µV/°C) — K 41.276 ، J 57.953 ، N 36.256 ، T 52.18 ، E 76.373 ، S 9.587 ، R 10.506",
+        "type": "num",
+        "default": "41.276"
+      }
+    ],
+    "symbol": {
+      "kind": "package",
+      "package": "MODULE",
+      "title": "MAX31855",
+      "pcb": {
+        "color": "#a3202b",
+        "silk": [
+          "K-type",
+          "SPI"
+        ]
+      },
+      "decor": [
+        {
+          "t": "rect",
+          "x": -1.1,
+          "y": -1,
+          "w": 2.2,
+          "h": 2,
+          "fill": "#232830",
+          "stroke": "#9aa4b4",
+          "lw": 1,
+          "r": 0.15
+        },
+        {
+          "t": "text",
+          "x": 0,
+          "y": 0,
+          "s": "MAX31855",
+          "size": 6.5,
+          "fill": "#dde3ee"
+        }
+      ]
+    },
+    "pins": [
+      {
+        "n": "VCC",
+        "side": "L",
+        "type": "power"
+      },
+      {
+        "n": "GND",
+        "side": "L",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "n": "SCK",
+        "side": "L",
+        "type": "input"
+      },
+      {
+        "n": "CS",
+        "side": "L",
+        "type": "input"
+      },
+      {
+        "n": "SO",
+        "side": "L",
+        "type": "output"
+      },
+      {
+        "n": "T+",
+        "side": "R",
+        "type": "analog",
+        "desc": "ترموکوپل +"
+      },
+      {
+        "n": "T-",
+        "side": "R",
+        "type": "analog",
+        "desc": "ترموکوپل −"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VCC",
+        "min": 3.0,
+        "max": 3.6,
+        "abs": 4.0,
+        "note": "MAX31855: ۳٫۳V"
+      }
+    ],
+    "model": {
+      "spi": {
+        "sck": "SCK",
+        "cs": "CS",
+        "miso": "SO",
+        "mode": 0,
+        "vdd": "VCC",
+        "gnd": "GND",
+        "state": {
+          "hi": 0,
+          "lo": 0,
+          "tcv": 0,
+          "open": 0,
+          "scv": 0,
+          "scg": 0,
+          "fault": 0
+        },
+        "begin": [
+          "tcv = V(T+,T-)/(sens*1u) + tamb",
+          "open = if(conn(T+) && conn(T-), 0, 1)",
+          "scv = if(same(T+,VCC) || same(T-,VCC), 1, 0)",
+          "scg = if(same(T+,GND) || same(T-,GND), 1, 0)",
+          "fault = if(open + scv + scg > 0, 1, 0)",
+          "hi = if(open, 8191 * 4, mod(round(tcv * 4) + 16384, 16384) * 4) + fault",
+          "lo = mod(round(tamb / 0.0625) + 4096, 4096) * 16 + scv * 4 + scg * 2 + open"
+        ],
+        "out": [
+          {
+            "from": 0,
+            "len": 16,
+            "value": "hi"
+          },
+          {
+            "from": 16,
+            "len": 16,
+            "value": "lo"
+          }
+        ],
+        "rout": 250
+      }
+    },
+    "doc": {
+      "summary": "۳۲ کلاک خواندن: D31..D18 دمای ترموکوپل (جبران‌شده با اتصال سرد: T = V/41.276µV + T_محیط) ، D16 خطا ، D15..D4 دمای داخلی",
+      "notes": [
+        "فریم ۳۲بیتی (دیتاشیت Table 2–5): D[31:18] دمای ترموکوپل ۱۴بیتی (LSB ۰٫۲۵°C) ، D17 رزرو ، D16 خطا ، D[15:4] دمای داخلی ۱۲بیتی (LSB ۰٫۰۶۲۵°C) ، D3 رزرو ، D2 SCV ، D1 SCG ، D0 OC",
+        "دمای ترموکوپل = V/۴۱٫۲۷۶µV + T_داخلی (جبران اتصال سرد) ؛ ترموکوپل باید شناور باشد — اتصال T− یا T+ به GND بیت SCG و به VCC بیت SCV و ناوصل‌بودن بیت OC را می‌زند و D16=1 می‌شود",
+        "اگر T+ و T− وصل نباشند: D31=0 و D[30:18]=۱ (۲۰۴۷٫۷۵°C) + خطای باز",
+        "زمان تبدیل ۷۰ تا ۱۰۰ms ؛ تا ۲۰۰ms بعد از روشن‌شدن نتیجه‌ی اول معتبر نیست (tCONV_PU) — مدل نمی‌شود ؛ فاصله‌ی CS ≥ ۲۰۰ns ؛ fSCL ≤ ۵MHz ؛ VOH ≥ VCC−۰٫۴V و VOL ≤ ۰٫۴V در ±۱٫۶mA → rout ≈ ۲۵۰Ω"
+      ]
+    }
+  }
+}

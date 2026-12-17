@@ -1,0 +1,104 @@
+{
+  "id": "mhz19-co2",
+  "name": "MH-Z19B — حسگر CO₂ (UART دودویی)",
+  "description": "پروتکل ۹بایتی دیتاشیت: درخواست FF 01 86 00 00 00 00 00 79 → پاسخ FF 86 HH LL 00 00 00 00 CS (CS = (۰x100 − جمع بایت‌های ۱..۷) mod 256). غلظت از prop ppm.",
+  "part": {
+    "format": "voltalab-part",
+    "version": 1,
+    "type": "MHZ19_CO2",
+    "label": "MH-Z19B CO2",
+    "prefix": "U",
+    "source": {
+      "manufacturer": "Winsen",
+      "partNumber": "MH-Z19B",
+      "datasheet": "Ver1.6",
+      "revision": "Rev. 1.6",
+      "package": "Module"
+    },
+    "props": [
+      {
+        "key": "ppm",
+        "label": "غلظت CO2 (ppm)",
+        "type": "num",
+        "default": "800"
+      }
+    ],
+    "symbol": {
+      "kind": "package",
+      "package": "MODULE",
+      "title": "MH-Z19B",
+      "pcb": {
+        "color": "#1f6f3f",
+        "silk": [
+          "9600 8N1"
+        ]
+      }
+    },
+    "pins": [
+      {
+        "n": "VIN",
+        "side": "L",
+        "type": "power",
+        "desc": "۴٫۵ تا ۵٫۵V"
+      },
+      {
+        "n": "GND",
+        "side": "L",
+        "kind": "gnd",
+        "type": "power"
+      },
+      {
+        "n": "TX",
+        "side": "R",
+        "type": "output"
+      },
+      {
+        "n": "RX",
+        "side": "R",
+        "type": "input"
+      }
+    ],
+    "ratings": [
+      {
+        "pin": "VIN",
+        "min": 4.5,
+        "max": 5.5,
+        "abs": 6
+      }
+    ],
+    "model": {
+      "uart": {
+        "rx": "RX",
+        "tx": "TX",
+        "baud": 9600,
+        "vdd": "VIN",
+        "on": [
+          {
+            "matchBytes": [
+              255,
+              1,
+              134,
+              0,
+              0,
+              0,
+              0,
+              0,
+              121
+            ],
+            "replyBytes": [
+              255,
+              134,
+              "floor(ppm/256)",
+              "mod(ppm,256)",
+              0,
+              0,
+              0,
+              0,
+              "mod(256-mod(134+floor(ppm/256)+mod(ppm,256),256),256)"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

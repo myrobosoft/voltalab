@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Build (syntax check)
+        run: python3 build.py --check
+      - name: Core-only build
+        run: python3 build.py --no-plugins --out /tmp/core-only
+      - name: Tests (no browser)
+        run: VOLTALAB_BROWSER=0 node tests/run-all.js
+      - name: Tests (core-only build)
+        run: VOLTALAB_BROWSER=0 VOLTALAB_DIST=/tmp/core-only node tests/run-all.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voltalab-build
+          path: |
+            dist/voltalab.html
+            dist/voltalab-cli.js
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: python3 build.py --check
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Browser regression
+        run: python3 tests/browser/run.py dist/voltalab.html

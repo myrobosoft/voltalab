@@ -49,4 +49,6 @@ python3 tests/browser/run.py     # تست مرورگر (pip install playwright &
 CI در GitHub Actions (`.github/workflows/ci.yml`) همین‌ها را روی هر push اجرا می‌کند.
 
 ## مجوز / License
-هنوز تعیین نشده است — قبل از استفاده‌ی دیگران یک فایل `LICENSE` اضافه کنید.
+[Apache License 2.0](LICENSE) — استفاده، تغییر و توزیع (حتی تجاری) آزاد است؛ باید متن مجوز و اعلان حق نشر را نگه دارید و تغییرات را مشخص کنید. *Licensed under the Apache License, Version 2.0.*
+
+دیتاشیت‌هایی که الگوها و حدود پایه‌ها از آن‌ها استخراج شده‌اند متعلق به سازندگانشان هستند؛ فقط مقدارهای واقعیِ (شماره‌ی پایه، حدود الکتریکی) در `docs/DATASHEET_VERIFICATION.md` و الگوها ثبت شده است.

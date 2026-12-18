@@ -54,6 +54,21 @@ void loop(){}`;
   f = frame(uV(10), 25, 'gnd'); check('T− shorted to GND: SCG (D1) = 1 and fault (D16) = 1', f.scg === 1 && f.fault === 1 && f.oc === 0, f);
   f = frame(uV(10), 25, 'vcc'); check('T+ shorted to VCC: SCV (D2) = 1 and fault (D16) = 1', f.scv === 1 && f.fault === 1, f);
 }
+// ---- MCP3008 vs DS21295C: differential mode (Table 5-2) and LSB-first continuation (Figure 5-2) ----
+{
+  const build = (code, vch0, vch1) => { const B = V.makeBuilder(); B.add('UNO', 12, 14, 0, { code }); B.add('MCP3008_DIP16', 44, 12, 0, {}); B.add('V', 70, 4, 0, { value: String(vch0) }); B.add('V', 70, 12, 0, { value: String(vch1) }); B.add('GND', 70, 24); B.add('GND', 56, 30);
+    B.L('UNO1.D13', 'U1.CLK'); B.L('UNO1.D11', 'U1.DIN'); B.L('UNO1.D12', 'U1.DOUT'); B.L('UNO1.D10', 'U1.CS'); B.L('UNO1.5V', 'U1.VDD'); B.L('UNO1.5V', 'U1.VREF'); B.L('V1.+', 'U1.CH0'); B.L('V2.+', 'U1.CH1'); B.L('V1.−', 'GND1.GND'); B.L('V2.−', 'GND1.GND'); for (const c of ['CH2', 'CH3', 'CH4', 'CH5', 'CH6', 'CH7', 'DGND', 'AGND']) B.L('U1.' + c, 'GND2.GND');
+    const r = V.runProject(B.S, { time: .4 }); return { out: (r.serial.UNO1 || '').trim().split('\n').map(Number), errors: r.errors }; };
+  const head = 'void setup(){ Serial.begin(9600); pinMode(10, OUTPUT); digitalWrite(10, HIGH); SPI.begin(); delay(5); digitalWrite(10, LOW); ';
+  // differential 000 = CH0(IN+) − CH1(IN−) ; 001 = CH1(IN+) − CH0(IN−) → negative is clipped to 0 (pseudo-differential)
+  let o = build('#include <SPI.h>\n' + head + 'SPI.transfer(1); int a = SPI.transfer(0x00) & 3; int b = SPI.transfer(0); digitalWrite(10, HIGH); Serial.println((a << 8) | b); digitalWrite(10, LOW); SPI.transfer(1); a = SPI.transfer(0x10) & 3; b = SPI.transfer(0); digitalWrite(10, HIGH); Serial.println((a << 8) | b); } void loop(){}', 2.0, 0.5);
+  check('Table 5-2: differential 000 → CH0 = IN+, CH1 = IN−: (2.0 − 0.5) V → ⌊1.5/5·1024⌋ = 307, and the reversed pair 001 clips to 0', o.out[0] === 307 && o.out[1] === 0, o);
+  // Figure 5-2: after B0 the device clocks the result LSB first (B1..B9) while CS stays low; B1..B8 appear in the 4th byte
+  const C = Math.floor(3.0 / 5 * 1024);   // 614 = 0b1001100110
+  o = build('#include <SPI.h>\n' + head + 'SPI.transfer(1); int a = SPI.transfer(0x80) & 3; int b = SPI.transfer(0); int c = SPI.transfer(0); digitalWrite(10, HIGH); Serial.println((a << 8) | b); Serial.println(c); } void loop(){}', 3.0, 0);
+  let want4 = 0; for (let i = 1; i <= 8; i++) want4 = (want4 << 1) | ((C >> i) & 1);
+  check('Figure 5-2: 3.0 V → code ' + C + '; with CS held low the 4th byte carries B1..B8 (LSB first) = ' + want4, o.out[0] === C && o.out[1] === want4, [o, C, want4]);
+}
 // ---- validation messages ----
 const bad = A.validatePart({ type: 'BAD_SPI', pins: [{ n: 'CLK' }, { n: 'CS' }, { n: 'DO' }], model: { spi: { sck: 'CLK', cs: 'NOPE', miso: 'DO', mode: 5, in: [{ name: 'x', bit: -1, len: 99 }] } } });
 check('spi validation: wrong pin / mode / field are reported with paths', !bad.ok && bad.errors.some(e => /mode/.test(e.path)) && bad.errors.some(e => /model\.spi\.in/.test(e.path)), bad.errors);

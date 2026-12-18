@@ -11,8 +11,8 @@
     "source": {
       "manufacturer": "Microchip",
       "partNumber": "MCP3008",
-      "datasheet": "MCP3004/3008 (Microchip) — جدول پایه‌ها ، Absolute Maximum Ratings ، Electrical Characteristics ؛ فریم ارتباطی (Figure 6-1) هنوز با متن دیتاشیت تأیید نشده",
-      "revision": "Rev. D",
+      "datasheet": "MCP3004/3008 DS21295C (2007) — Absolute Maximum p.2 ، Electrical Characteristics p.3 ، §4.2 معادله‌ی کد p.14 ، §5 Table 5-2 و Figure 5-1/5-2 p.15–16 ، §6.1 Figure 6-1 p.17",
+      "revision": "DS21295C (PDF ارائه‌شده توسط کاربر)",
       "package": "PDIP-16"
     },
     "symbol": {
@@ -161,7 +161,8 @@
         "vdd": "VDD",
         "gnd": "DGND",
         "state": {
-          "code": 0
+          "code": 0,
+          "rev": 0
         },
         "in": [
           {
@@ -184,7 +185,8 @@
           {
             "at": 12,
             "do": [
-              "code = limit(floor(limit(if(sgl==1,if(ch==0,V(CH0),if(ch==1,V(CH1),if(ch==2,V(CH2),if(ch==3,V(CH3),if(ch==4,V(CH4),if(ch==5,V(CH5),if(ch==6,V(CH6),V(CH7)))))))),if(ch==0,V(CH0)-V(CH1),if(ch==1,V(CH1)-V(CH0),if(ch==2,V(CH2)-V(CH3),if(ch==3,V(CH3)-V(CH2),if(ch==4,V(CH4)-V(CH5),if(ch==5,V(CH5)-V(CH4),if(ch==6,V(CH6)-V(CH7),V(CH7)-V(CH6))))))))),0,V(VREF))/max(V(VREF),0.05)*1024),0,1023)"
+              "code = limit(floor(limit(if(sgl==1,if(ch==0,V(CH0),if(ch==1,V(CH1),if(ch==2,V(CH2),if(ch==3,V(CH3),if(ch==4,V(CH4),if(ch==5,V(CH5),if(ch==6,V(CH6),V(CH7)))))))),if(ch==0,V(CH0)-V(CH1),if(ch==1,V(CH1)-V(CH0),if(ch==2,V(CH2)-V(CH3),if(ch==3,V(CH3)-V(CH2),if(ch==4,V(CH4)-V(CH5),if(ch==5,V(CH5)-V(CH4),if(ch==6,V(CH6)-V(CH7),V(CH7)-V(CH6))))))))),0,V(VREF))/max(V(VREF),0.05)*1024),0,1023)",
+              "rev = mod(code, 2) * 512 + mod(floor(code / 2), 2) * 256 + mod(floor(code / 4), 2) * 128 + mod(floor(code / 8), 2) * 64 + mod(floor(code / 16), 2) * 32 + mod(floor(code / 32), 2) * 16 + mod(floor(code / 64), 2) * 8 + mod(floor(code / 128), 2) * 4 + mod(floor(code / 256), 2) * 2 + mod(floor(code / 512), 2) * 1"
             ]
           }
         ],
@@ -193,6 +195,11 @@
             "from": 14,
             "len": 10,
             "value": "code"
+          },
+          {
+            "from": 24,
+            "len": 9,
+            "value": "mod(rev, 512)"
           }
         ],
         "rout": 400
@@ -201,10 +208,11 @@
     "doc": {
       "summary": "فریم ۲۴ کلاک: بایت۰ = 0x01 ، بایت۱ = 0x80|(کانال<<4) (تک‌سر) ، بایت۲ = 0x00 ؛ نتیجه = ((بایت۱&3)<<8)|بایت۲",
       "notes": [
-        "حالت دیفرانسیلی (SGL=0) با جفت‌های CH0-CH1 … پشتیبانی می‌شود.",
-        "نمونه‌برداری لحظه‌ای در کلاک دوازدهم انجام می‌شود (مثل دیتاشیت).",
-        "کد خروجی = ۱۰۲۴·Vin/VREF (LSB = VREF/1024) و در ۱۰۲۳ بریده می‌شود؛ فرمول از دیتاشیت MCP3004/3008 (بخش ورودی آنالوگ) است — خلاصه‌ی ارائه‌شده آن را نداشت، پس تأیید صفحه‌ی دقیق لازم است.",
-        "خروجی دیجیتال: VOH ≥ ۴٫۱V و VOL ≤ ۰٫۴V در ±۱mA (VDD=۴٫۵V) → rout ≈ ۴۰۰Ω ؛ fCLK حداکثر ۳٫۶MHz (۵V) و ۱٫۳۵MHz (۲٫۷V) مدل نمی‌شود ؛ ورودی آنالوگ: ۱kΩ و ۲۰pF مدل نمی‌شود."
+        "کد خروجی = ۱۰۲۴·Vin/VREF ، LSB = VREF/۱۰۲۴ (§4.2) ؛ حالت شبه‌دیفرانسیل: IN+ − IN− (Table 5-2)",
+        "فریم (Figure 5-1/6-1): بیت شروع ، SGL/DIFF ، D2 D1 D0 ، یک کلاک نمونه‌برداری ، بیت صفر (null) ، B9..B0 ؛ اگر CS پایین بماند و کلاک ادامه یابد بعد از B0 خروجی LSB-اول است (B1..B9 ، Figure 5-2) و سپس صفر",
+        "داده روی لبه‌ی پایین‌رونده‌ی کلاک خارج می‌شود ؛ SPI حالت 0,0 و 1,1",
+        "مدل نمی‌شود: fCLK ≤ ۳٫۶MHz (۵V) و ۱٫۳۵MHz (۲٫۷V) ؛ مقاومت ورودی ۱kΩ و ۲۰pF (Figure 4-1/4-2) ؛ جریان VREF (≈۱۰۰µA) ؛ خاموشی CS/SHDN",
+        "VOH ≥ ۴٫۱V و VOL ≤ ۰٫۴V در ±۱mA (VDD=۴٫۵V) → rout ≈ ۴۰۰Ω ؛ حداکثر مطلق: VDD ۷٫۰V ، ورودی/خروجی −۰٫۶ تا VDD+۰٫۶V"
       ]
     }
   }

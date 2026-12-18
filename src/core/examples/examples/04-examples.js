@@ -83,7 +83,7 @@
     id: 'lm35-joystick', name: 'LM35 و جوی‌استیک (Uno)', note: 'دمای LM35 را با اسلایدر عوض کنید (۳۷°C → ۰٫۳۷V). جوی‌استیک را روی صفحه بکشید و SW را بزنید؛ خروجی در سریال مانیتور.', scope: { t: .2, v: 2 },
     build() { const B = makeBuilder(), { add, L } = B; add('UNO', 8, 16, 0, { code: SK.sensors }); add('TSENS', 34, 8, 0, { model: 'lm35', temp: 37 }); add('JOY', 34, 24, 0, { x: '30', y: '70' }); add('V', 26, 40, 0, { value: '5' }); add('GND', 26, 46);
       L('TS1.OUT', 'UNO1.A0'); L('JOY1.VRx', 'UNO1.A1'); L('JOY1.VRy', 'UNO1.A2'); L('JOY1.SW', 'UNO1.D2'); L('TS1.+Vs', 'UNO1.5V'); L('JOY1.5V', 'UNO1.5V'); L('TS1.GND', 'GND1.GND'); L('JOY1.GND', 'GND1.GND');
-      B.S.meta.tests = [{ name: 'خواندن حسگرها', checks: [{ t: 1, serial: 'UNO1', contains: 'T=37' }, { t: 1, serial: 'UNO1', contains: 'SW=up' }] }]; return B.done(); }
+      B.S.meta.tests = [{ name: 'خواندن حسگرها', checks: [{ t: 1, serial: 'UNO1', contains: 'T=36.' }, { t: 1, serial: 'UNO1', contains: 'SW=up' }] }]; return B.done(); }
   },
 
   {

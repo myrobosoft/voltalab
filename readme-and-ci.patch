@@ -1,0 +1,127 @@
+From ea927f8a1853ac6081df26d199b8a4626ae078eb Mon Sep 17 00:00:00 2001
+From: VoltaLab <voltalab@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 23:17:00 +0000
+Subject: [PATCH] Add README (fa/en), CI workflow (build, tests, browser
+ regression)
+
+---
+ .github/workflows/ci.yml | 39 ++++++++++++++++++++++++++++
+ README.md                | 56 ++++++++++++++++++++++++++++++++--------
+ 2 files changed, 84 insertions(+), 11 deletions(-)
+ create mode 100644 .github/workflows/ci.yml
+
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..3c4cb77
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,39 @@
++name: CI
++on:
++  push:
++  pull_request:
++jobs:
++  test:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with: { node-version: 20 }
++      - uses: actions/setup-python@v5
++        with: { python-version: '3.11' }
++      - name: Build (syntax check)
++        run: python3 build.py --check
++      - name: Core-only build
++        run: python3 build.py --no-plugins --out /tmp/core-only
++      - name: Tests (no browser)
++        run: VOLTALAB_BROWSER=0 node tests/run-all.js
++      - name: Tests (core-only build)
++        run: VOLTALAB_BROWSER=0 VOLTALAB_DIST=/tmp/core-only node tests/run-all.js
++      - uses: actions/upload-artifact@v4
++        with:
++          name: voltalab-build
++          path: |
++            dist/voltalab.html
++            dist/voltalab-cli.js
++  browser:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with: { node-version: 20 }
++      - uses: actions/setup-python@v5
++        with: { python-version: '3.11' }
++      - run: python3 build.py --check
++      - run: pip install playwright && playwright install --with-deps chromium
++      - name: Browser regression
++        run: python3 tests/browser/run.py dist/voltalab.html
+diff --git a/README.md b/README.md
+index cfaa004..134371a 100644
+--- a/README.md
++++ b/README.md
+@@ -1,18 +1,52 @@
+-# VoltaLab — شبیه‌ساز مدار الکترونیک (Arduino / ESP32 / Pico)
++# VoltaLab — شبیه‌ساز مدار و میکروکنترلر
+ 
+-Browser circuit simulator with firmware execution, analysis tools and an AI-friendly JSON/CLI interface.
++**VoltaLab** یک شبیه‌ساز مدار الکترونیک با رابط فارسی است که در مرورگر و Node اجرا می‌شود و کد میکروکنترلر (C++ آردوینو، MicroPython، جاوااسکریپت) را روی مدار آنالوگ/دیجیتال واقعاً اجرا می‌کند.
++*A browser/Node circuit simulator with a Persian UI that runs Arduino C++, MicroPython and JavaScript firmware against an analog + digital circuit model.*
+ 
++## شروع سریع / Quick start
+ ```bash
+-python3 build.py            # → dist/voltalab.html + dist/voltalab-cli.js   (core + all plugins)
+-python3 build.py --no-plugins
+-node tests/run-all.js       # regression + plugin tests
+-node dist/voltalab-cli.js --help
++python3 build.py                     # → dist/voltalab.html (باز کنید) و dist/voltalab-cli.js
++node tests/run-all.js                # مثال‌ها + تست‌ها (+ تست مرورگر اگر Playwright نصب باشد)
++
++node dist/voltalab-cli.js --list-examples
++node dist/voltalab-cli.js --example uno-blink --run 2          # شبیه‌سازی ۲ ثانیه، خروجی JSON
++node dist/voltalab-cli.js project.json --ac 10,1e6,20,P1       # نمودار بُده (AC)
++node dist/voltalab-cli.js project.json --compat                # سازگاری کد با بُرد واقعی
++node dist/voltalab-cli.js --ai-guide                           # راهنمای کامل برای هوش مصنوعی
+ ```
+-* Architecture: `docs/ARCHITECTURE.md` · Plugins: `docs/PLUGIN_API.md` · Custom parts: `src/plugins/parts/docs/PART_FORMAT.md`
+-* Python wrapper: `voltalab.py` (calls the CLI) · Project JSON format: `VOLTALAB_FORMAT.md` · Roadmap: `ROADMAP.md`
++فقط هسته (بدون قطعه‌ساز و افزونه‌ها): `python3 build.py --no-plugins`.
++
++## امکانات
++- **تحلیل مدار:** MNA/نیوتن با گام زمانی خودکار از ثابت‌های زمانی مدار، AC (بُده)، DC sweep، نویز، FFT/THD، Monte-Carlo، sweep پارامتری، اسیلوسکوپ، خروجی SPICE.
++- **بردها:** Arduino Uno / Nano / Mega، ESP32، Raspberry Pi Pico، STM32 (Blue Pill، Nucleo-F401RE).
++- **کد:** C++ آردوینو (شامل اشاره‌گر/ارجاع، lambda، اشاره‌گر به تابع، template تابعی، namespace)، MicroPython، جاوااسکریپت؛ HAL/CubeMX و رجیسترهای AVR؛ چندفایلی با `#include`.
++- **قطعه‌ساز** (`voltalab-part` v1): پکیج واقعی با شماره‌ی پایه، مدل زیرمدار/منبع/منطق/I²C/SPI/UART/MCU سفارشی، واردکردن SPICE، ۲۷ الگو (ESP32 QFN48، STM32F103 LQFP48، ATmega328P، MAX31855، MCP3008 …).
++- **بررسی‌ها:** حدود الکتریکی پایه‌ها (ولتاژ/جریان/مجموع گروه پورت)، گزارش سازگاری کد با بُرد واقعی.
++- **رابط ماشینی:** JSON، CLI، `VoltaLab` API در صفحه (خطای ساختاریافته)، wrapper پایتون `voltalab.py`.
+ 
+-## Tests
++## اعتماد به نتیجه / How far to trust it
++- **تحلیل AC دقیق است؛ گذرا با خطای حدود ≤۱٫۵٪** روی پله‌ی RC/RL (تست تحلیلی: `tests/accuracy.test.js`، ۲۳ بررسی).
++- **تطبیق با دیتاشیت:** ATmega328P/2560، ESP32، STM32F103، RP2040 و MAX31855 با PDF رسمی مقایسه شده‌اند؛ باقی هنوز نه. فهرست کامل: [`docs/DATASHEET_VERIFICATION.md`](docs/DATASHEET_VERIFICATION.md).
++- **اجرای کد منطقی است، نه زمان‌بندی چرخه‌ای:** مفسر جاوااسکریپت است، نه کامپایلر و CPU واقعی؛ زمان‌بندی دقیق ISR، حافظه و سرعت ساعت مدل نمی‌شود.
++- **امنیت:** فرمور سایه‌پوشی و اسکن می‌شود و اجرای کد واردشده تأیید می‌خواهد، ولی **سندباکس کامل نیست**؛ پروژه‌ی ناشناس را اجرا نکنید.
++- **هنوز نیست:** `union`، class template، حساب اشاره‌گر (`*p++`)، generator در MicroPython (خطای رسا می‌دهند و `--compat` پرچم می‌زند). مرجع: [`ROADMAP.md`](ROADMAP.md).
++
++## ساختار / Layout
++```
++src/core/        هسته: engine (حل‌گر، MCU، مبدل‌ها)، ui، examples، docs
++src/plugins/parts/   قطعه‌ساز، الگوها (templates/*.json)، تست‌ها
++tests/           run-all.js، accuracy/limits/transpiler/…، browser/run.py (Playwright)
++docs/            ARCHITECTURE · PLUGIN_API · DATASHEET_VERIFICATION
++build.py         ساخت dist/ (--plugins / --no-plugins / --check)
++```
++مستندات: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/PLUGIN_API.md`](docs/PLUGIN_API.md) · [`src/plugins/parts/docs/PART_FORMAT.md`](src/plugins/parts/docs/PART_FORMAT.md) · [`VOLTALAB_FORMAT.md`](VOLTALAB_FORMAT.md)
++
++## تست / Tests
+ ```bash
+-node tests/run-all.js            # examples + unit tests + (optional) browser tests
+-python3 tests/browser/run.py     # browser regression only (pip install playwright && playwright install chromium)
++node tests/run-all.js            # ۶۵ مثال + تست‌های واحد/تحلیلی/مبدل/افزونه
++python3 tests/browser/run.py     # تست مرورگر (pip install playwright && playwright install chromium)
+ ```
++CI در GitHub Actions (`.github/workflows/ci.yml`) همین‌ها را روی هر push اجرا می‌کند.
++
++## مجوز / License
++هنوز تعیین نشده است — قبل از استفاده‌ی دیگران یک فایل `LICENSE` اضافه کنید.
+-- 
+2.43.0

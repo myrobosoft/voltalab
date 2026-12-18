@@ -42,3 +42,7 @@ Object.assign(DEFS.ESP32.board.names, { T0: 4, T1: 0, T2: 2, T3: 15, T4: 13, T5:
 //  STM32F103: VOL ≤ ۰٫۴V و VOH ≥ VDD−۰٫۴ در ۸mA → ۵۰Ω ؛ پول‌آپ ۳۰ تا ۵۰kΩ
 for (const t of ['UNO', 'NANO', 'MEGA']) Object.assign(DEFS[t].board, { rout: 42, rpu: 35e3 });
 Object.assign(DEFS.ESP32.board, { rout: 17, rpu: 45e3, rpd: 45e3 }); Object.assign(DEFS.PICO.board, { rout: 57, rpu: 65e3, rpd: 65e3 });
+
+//  مرجع ADC و PWM سریع (ATmega328P DS40002061A: جدول 24-3 ، §24.7 ؛ Mega: مرجع داخلی ۱٫۱ و ۲٫۵۶V)
+for (const t of ['UNO', 'NANO']) Object.assign(DEFS[t].board, { aref: { INTERNAL: 3, vref: { 3: 1.1 } }, pwmFast: [5, 6] });
+Object.assign(DEFS.MEGA.board, { aref: { INTERNAL: 2, vref: { 2: 1.1, 3: 2.56 } }, pwmFast: [4, 13] });

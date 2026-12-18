@@ -98,6 +98,8 @@ Other calls: `VoltaLab.ac({f1,f2,ppd,out})` Bode; `fft({out,time,fund})` spectru
 `events` change something while running (each has `"t"`): `{"t":0.2,"set":{"ref":"S1","prop":"closed","value":true}}` (switch `closed`, potentiometer `pos` 0–100, LDR `light`, source `value`, …); `{"t":0.2,"press":"SB1"}` presses a push button and `{"t":0.4,"press":"SB1","down":false}` releases it; `{"t":0.3,"send":"on\n","to":"UNO1"}` types text into a board's serial input.
 Guidelines: test **behaviour at 2–4 times** (initial, after an event, steady state); choose tolerances from the circuit (resistors ±5 % → ±8 %); check serial text for firmware, a voltage for analog; evaluate after settling (≥ 5 time constants).
 
+**AVR ADC/PWM (ATmega328P datasheet)**: `analogRead` = ⌊Vin·1024/Vref⌋ (clipped at 1023); `analogReference(INTERNAL)` selects the 1.1 V reference (Mega also `INTERNAL2V56` = 2.56 V); `analogWrite` runs at 976.56 Hz on pins 5/6 (Mega: 4/13) and 490.20 Hz on the others.
+
 **Numerical accuracy** (measured against closed-form results, `tests/accuracy.test.js`): AC analysis (`ac`) is exact (RC corner −3.01 dB, RLC skirts to ±0.05 dB). Transient analysis uses Backward Euler; with `"dt":"auto"` (the default) the step is chosen from the circuit's RC/RL/LC time constants and source frequencies, giving ≤ 1.5 % error on RC/RL step responses (a fixed 50 µs step gave 2–5 % on τ = 1 ms and +21 % on τ = 100 µs). Setting a numeric `sim.dt` disables this — keep it ≤ τ/50 of the fastest time constant. The error is largest right after a source edge. Diode/BJT/zener/op-amp operating points agree with hand calculations within the tolerances listed in that test.
 
 ## 6. Editing an existing project

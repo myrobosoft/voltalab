@@ -6,9 +6,11 @@
       if (duty <= 0) { p.mode = 'out'; p.level = 0; } else if (duty >= 1) { p.mode = 'out'; p.level = 1; }
       else { p.mode = 'pwm'; p.duty = duty; p.freq = freq; }
     };
+    me.aref = 1; const avref = () => { if (!U || !B.aref) return me.vcc; const v = B.aref.vref[me.aref]; return v || me.vcc; };   // DEFAULT=AVCC ؛ INTERNAL=۱٫۱V (و ۲٫۵۶V در Mega)
     const adcPin = n => B.adcMap && n >= 0 && n < B.adcMap.length ? B.adcMap[n] : ((B.adcBase !== undefined && n >= 0 && n < B.adcCount) ? B.adcBase + n : n);
     const api = {
       HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, INPUT_PULLDOWN: 3, LED_BUILTIN: B.led.pin,
+      DEFAULT: 1, EXTERNAL: 0, INTERNAL: B.aref ? B.aref.INTERNAL : 3, INTERNAL1V1: 2, INTERNAL2V56: 3,   // مرجع ADC (AVR: جدول 24-3 دیتاشیت)
       RISING: 1, FALLING: 2, CHANGE: 3, PI: Math.PI, HALF_PI: Math.PI / 2, TWO_PI: Math.PI * 2, DEG_TO_RAD: Math.PI / 180, RAD_TO_DEG: 180 / Math.PI,
       DEC: 10, HEX: 16, OCT: 8, BIN: 2, NULL: null, F: s => s, PSTR: s => s,
       pinMode(n, m) {
@@ -25,13 +27,14 @@
         if (me.sim && me.sim.evMap.size) me.sim.pinEvent(me, n, v);
       },
       digitalRead(n) { return me.readDigital(n); },
-      analogRead(n) { n = adcPin(n); const vref = me.vcc; return Math.round(clamp(me.V(n) / vref, 0, 1) * ((1 << me.adcBits) - 1)); },
+      analogRead(n) { n = adcPin(n); const vref = avref(); if (U) return Math.min(1023, Math.floor(clamp(me.V(n) / vref, 0, 1) * 1024)); return Math.round(clamp(me.V(n) / vref, 0, 1) * ((1 << me.adcBits) - 1)); },   // AVR: ADC = ⌊VIN·1024/VREF⌋ (دیتاشیت §24.7)
+      analogReference(m) { me.aref = m | 0; },
       analogReadResolution(b) { me.adcBits = clamp(b | 0, 1, 16); }, analogSetAttenuation() { }, analogSetWidth(b) { me.adcBits = clamp(b | 0, 9, 12); },
       analogWriteResolution(b) { me.pwmBits = clamp(b | 0, 1, 16); }, analogWriteFrequency(f) { me.pwmFreq = Math.max(1, +f || 1000); },
       analogWrite(n, v) {
         const mx = (1 << me.pwmBits) - 1;
         if (PWM_LIST && !PWM_LIST.includes(n)) { const p = me.pin(n); p.mode = 'out'; p.level = v >= 128 ? 1 : 0; return; }
-        setPwm(n, clamp(v / mx, 0, 1), U ? ((n === 5 || n === 6) ? 980 : 490) : me.pwmFreq);
+        setPwm(n, clamp(v / mx, 0, 1), U ? ((B.pwmFast || [5, 6]).includes(n) ? 16e6 / (64 * 256) : 16e6 / (64 * 510)) : me.pwmFreq);   // Timer0 fast PWM: fclk/(N·256) ؛ Timer1/2 فاز-درست: fclk/(N·510) — دیتاشیت §14/§15 با N=64
       },
       dacWrite(n, v) { const p = me.pin(n); p.mode = 'dac'; p.dac = clamp(v / 255, 0, 1) * 3.3; },
       ledcSetup(ch, f, res) { me.ledcCh.set(ch, { f, res, pin: null }); return f; },
